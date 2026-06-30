@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SciFiGameUI.MAUI.Views.SkillsView"
+             xmlns:conv="clr-namespace:SciFiGameUI.MAUI.Converters"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:controls="clr-namespace:SciFiGameUI.MAUI.Controls"
+             xmlns:behaviors="clr-namespace:SciFiGameUI.MAUI.Behaviors"
+           xmlns:models="clr-namespace:SciFiGameUI.MAUI.Models"
+           Background="{DynamicResource BgSurfaceColor}">
+
+    <Border Background="{DynamicResource BgSurfaceColor}" 
+            Stroke="{DynamicResource BorderColor}"
+StrokeThickness="1">
+        <Grid Margin="0" RowSpacing="0" ColumnSpacing="0">
+            <Grid.Resources>
+                <conv:TierToBrushConverter x:Key="TierBrush"/>
+                <toolkit:InvertedBoolConverter x:Key="InvertBool"/>
+            </Grid.Resources>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!--<Button Grid.Row="0"
+                        Style="{StaticResource DangerButton}"
+                        FontSize="8" HeightRequest="15" WidthRequest="15"
+                        Margin="0,0,10,0"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center"
+                        Clicked="Close_Clicked"/>-->
+            <!-- ── Header ── -->
+            <HorizontalStackLayout Grid.Row="0" Grid.ColumnSpan="3"
+                               Margin="0,0,0,16" Spacing="0">
+                <Label Text="SKILLS"
+                   Style="{StaticResource SectionLabel}"
+                   FontSize="22">
+                    <Label.Shadow>
+                        <Shadow Brush="{DynamicResource AccentColor}"
+                            Offset="0,0" Radius="10" Opacity="0.7"/>
+                    </Label.Shadow>
+                </Label>
+
+                <BoxView WidthRequest="40" HeightRequest="1"
+                     Color="{DynamicResource AccentColor}"
+                     VerticalOptions="Center"
+                     Margin="16,0"/>
+
+                <Label Margin="20,0,0,0"
+                   VerticalOptions="Center"
+                   Style="{StaticResource CaptionLabel}">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="SKILL POINTS: "/>
+                            <Span Text="{Binding AvailableSkillPoints, Mode=OneWay}"
+                              TextColor="{DynamicResource AccentColor}"
+                              FontFamily="Consolas"
+                              FontSize="14"
+                              FontAttributes="Bold"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+
+            </HorizontalStackLayout>
+
+            <!-- ── Category filter ── -->
+            <ScrollView Grid.Row="1" Grid.Column="0"
+                    Orientation="Horizontal"
+                    HorizontalScrollBarVisibility="Never"
+                    Margin="0,0,0,14">
+                <HorizontalStackLayout Spacing="6" x:Name="CategoriesLayout"
+                                   BindableLayout.ItemsSource="{Binding Categories}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Button Style="{StaticResource GhostButton}"
+                                Text="{Binding}"
+                                FontSize="11"
+                                Padding="10,5"
+                                Command="{Binding Source={x:Reference CategoriesLayout}, Path=BindingContext.FilterCategoryCommand}"
+                                CommandParameter="{Binding}"/>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <!-- ── Skills grid ── -->
+            <ScrollView Grid.Row="2" Grid.Column="0" Margin="10"
+                    VerticalScrollBarVisibility="Never">
+                <FlexLayout x:Name="SkillsFlexLayout"
+                        Wrap="Wrap"
+                        Direction="Row"
+                        AlignContent="Start"
+                        AlignItems="Start"
+                        BindableLayout.ItemsSource="{Binding FilteredSkills}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:SkillModel">
+                            <Border Margin="5"
+                                WidthRequest="140"
+                                Padding="12,14"
+                                BackgroundColor="{DynamicResource BgCardColor}"
+                                Stroke="{Binding Tier, Converter={StaticResource TierBrush}}"
+                                StrokeThickness="1">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="{DynamicResource CornerMD}"/>
+                                </Border.StrokeShape>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer NumberOfTapsRequired="1"
+                                    Command="{Binding Source={x:Reference SkillsFlexLayout}, Path=BindingContext.SelectSkillCommand}"
+                                    CommandParameter="{Binding}"/>
+                                </Border.GestureRecognizers>
+
+                                <!-- Locked overlay grid -->
+                                <Grid>
+
+                                    <!-- ── Skill content ── -->
+                                    <VerticalStackLayout Spacing="0">
+
+                                        <!-- Icon glyph -->
+                                        <Label Text="{Binding IconGlyph, Mode=OneWay}"
+                                FontFamily="GameIcons"
+                                FontSize="50"
+                                           TextColor="{Binding Tier, Converter={StaticResource TierBrush}}"
+                                           HorizontalOptions="Center"/>
+
+                                        <!-- Name -->
+                                        <Label Text="{Binding Name, Mode=OneWay}"
+                                           Style="{StaticResource CardLabel}"
+                                           FontSize="11"
+                                           LineBreakMode="WordWrap"
+                                           HorizontalTextAlignment="Center"
+                                           Margin="0,6,0,2"/>
+
+                                        <!-- Tier -->
+                                        <Label Text="{Binding Tier, Mode=OneWay}"
+                                           FontSize="9"
+                                           TextColor="{Binding Tier, Converter={StaticResource TierBrush}}"
+                                           FontFamily="Consolas"
+                                           HorizontalTextAlignment="Center"/>
+
+                                        <!-- Level -->
+                                        <Label HorizontalOptions="Center"
+                                           Style="{StaticResource CaptionLabel}"
+                                           FontSize="10"
+                                           Margin="0,4,0,0">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="LV "/>
+                                                    <Span Text="{Binding Level, Mode=OneWay}"/>
+                                                    <Span Text="/"/>
+                                                    <Span Text="{Binding MaxLevel, Mode=OneWay}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+
+                                        <!-- Active dot + category (unlocked only) -->
+                                        <HorizontalStackLayout HorizontalOptions="Center"
+                                                           Margin="0,4,0,0"
+                                                           Spacing="4"
+                                                           IsVisible="{Binding IsUnlocked}">
+                                            <!-- Green active dot -->
+                                            <BoxView WidthRequest="6"
+                                                 HeightRequest="6"
+                                                 CornerRadius="3"
+                                                 Color="{DynamicResource SuccessColor}"
+                                                 VerticalOptions="Center"
+                                                 IsVisible="{Binding IsActive}"/>
+                                            <Label Text="{Binding Category, Mode=OneWay}"
+                                               Style="{StaticResource CaptionLabel}"
+                                               FontSize="9"
+                                               VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+
+                                    <!-- ── Locked dim overlay ── -->
+                                    <Border BackgroundColor="#CC000000"
+                                        IsVisible="{Binding IsUnlocked, Converter={StaticResource InvertBool}}"
+                                        InputTransparent="True">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="{DynamicResource CornerMD}"/>
+                                        </Border.StrokeShape>
+                                        <Label Text="🔒"
+                                           FontSize="22"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           Opacity="0.6"/>
+                                    </Border>
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </ScrollView>
+
+
+        </Grid>
+    </Border>
+</ContentView>

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SciFiGameUI.MAUI.MainPage"
+             Shell.NavBarIsVisible="False"
+             Title="MainPage">
+    <Border Background="{DynamicResource BgDeepColor}"
+            Stroke="{DynamicResource BorderColor}"
+            StrokeThickness="1">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="12"/>
+        </Border.StrokeShape>
+        <Border Background="{DynamicResource BgSurfaceColor}">
+            <!-- Subtle top accent line -->
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="50"/>
+                </Grid.RowDefinitions>
+
+                <!-- Accent top border -->
+                <Rectangle Grid.Row="0">
+                    <Rectangle.Fill>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="Transparent"              Offset="0"/>
+                            <GradientStop Color="{DynamicResource AccentColor}" Offset="0.3"/>
+                            <GradientStop Color="{DynamicResource AccentColor}" Offset="0.7"/>
+                            <GradientStop Color="Transparent"              Offset="1"/>
+                        </LinearGradientBrush>
+                    </Rectangle.Fill>
+                </Rectangle>
+
+                <!-- Page content frame -->
+                <Border x:Name="PageHost" Grid.Row="1" 
+                        StrokeThickness="0"
+                        Stroke="{DynamicResource BorderColor}"
+                               Background="Transparent">
+                </Border>
+
+                <!-- ==================== BOTTOM NAV BAR ==================== -->
+                <!-- ==================== BOTTOM NAV BAR ==================== -->
+                <Grid Grid.Row="2" IsVisible="False"
+      Padding="4,2"
+      HorizontalOptions="Center"
+      VerticalOptions="Center"
+      ColumnSpacing="0">
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Nav 1: Home/Main -->
+                    <Button Grid.Column="0"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFF54;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding SaveCommand}"/>
+
+                    <!-- Nav 2: Battle/fight -->
+                    <Button Grid.Column="1"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFE10;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding SaveCommand}"/>
+
+                    <!-- Nav 3: Mail/messages -->
+                    <Button Grid.Column="2"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xF54D;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding SaveCommand}"/>
+
+                    <!-- Nav 4: Skills -->
+                    <Button Grid.Column="3"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xF152;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Clicked="DisplaySkillsPopup"/>
+                    
+                    <!-- Nav 4: Inventory -->
+                    <Button Grid.Column="3"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xF152;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Clicked="DisplayInventoryView"/>
+
+                    <!-- Nav 5: Friends/social -->
+                    <Button Grid.Column="4"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFE6A;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding SaveCommand}"/>
+
+                    <!-- Nav 6: Settings -->
+                    <Button Grid.Column="5"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFC2D;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding SaveCommand}"/>
+                </Grid>
+
+                <HorizontalStackLayout Grid.Row="2" 
+                            VerticalOptions="Center" HorizontalOptions="Center">
+
+                    <!-- Home/Main -->
+                    <Button Grid.Column="0"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFF54;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding OpenPopupCommand}"
+                            CommandParameter="MarketView"/>
+
+                    <!-- Battle/fight -->
+                    <Button Grid.Column="1"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFE10;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding OpenPopupCommand}"
+                            CommandParameter="PopupContentView"/>
+
+                    <!-- Mail/messages -->
+                    <Button Grid.Column="2"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xF54D;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding OpenPopupCommand}"
+                            CommandParameter="PopupContentView"/>
+
+                    <!-- Skills -->
+                    <Button Grid.Column="3"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xF152;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding OpenPopupCommand}"
+                            CommandParameter="SkillsView"/>
+
+                    <!-- Inventory -->
+                    <Button Grid.Column="3"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFDF6;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding OpenPopupCommand}"
+                            CommandParameter="InventoryView"/>
+
+                    <!-- Friends/social -->
+                    <Button Grid.Column="4"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFE6A;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding OpenPopupCommand}"
+                            CommandParameter="PopupContentView"/>
+
+                    <!-- Settings -->
+                    <Button Grid.Column="5"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFC2D;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Command="{Binding OpenPopupCommand}"
+                            CommandParameter="PopupContentView"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+    </Border>
+</ContentPage>

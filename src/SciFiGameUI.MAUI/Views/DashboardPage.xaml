@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SciFiGameUI.MAUI.Views.DashboardPage"
+             xmlns:conv="clr-namespace:SciFiGameUI.MAUI.Converters"
+             xmlns:controls="clr-namespace:SciFiGameUI.MAUI.Controls"
+             Shell.NavBarIsVisible="False">
+    <!-- Entry animation is done in code-behind (OnAppearing) -->
+
+    <ScrollView Style="{StaticResource SciFiScrollViewer}">
+        <ScrollView.Resources>
+            <conv:GoldFormatConverter x:Key="GoldFmt"/>
+        </ScrollView.Resources>
+        <Grid Margin="24" RowSpacing="0"
+            >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ── Header ── -->
+            <HorizontalStackLayout Grid.Row="0" Margin="0,0,0,20" Spacing="0">
+                <Label Text="DASHBOARD"
+                       Style="{StaticResource SectionLabel}"
+                       FontSize="22"/>
+                <BoxView WidthRequest="40" HeightRequest="1"
+                         Color="{DynamicResource AccentColor}"
+                         VerticalOptions="Center"
+                         Margin="16,0"/>
+                <Label Text="{Binding Player.CallSign}"
+                       Style="{StaticResource CaptionLabel}"
+                       VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+
+            <!-- ── KPI Cards ── -->
+            <FlexLayout Grid.Row="1" Margin="0,0,0,10" Wrap="Wrap" 
+                JustifyContent="SpaceEvenly" 
+                AlignItems="Start" >
+
+                <!-- Level -->
+                <Border Style="{StaticResource SciFiCard}" 
+                        Margin="2"
+                        HeightRequest="150"
+                        WidthRequest="150">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="LEVEL" Style="{StaticResource CaptionLabel}" Margin="0,0,0,4"/>
+                        <Label Text="{Binding Player.Level}"
+                               Style="{StaticResource HeroLabel}"
+                               FontSize="36"/>
+                        <!-- MAUI ProgressBar uses Progress (0.0–1.0). Use a converter or bind manually. -->
+                        <!--<ProgressBar Style="{StaticResource SciFiProgressBar}"
+                                     Margin="0,6,0,4"
+                                     Progress="{Binding Player.ExperienceProgress}"/>-->
+                        <controls:SciFiProgressBarView
+                            Progress="{Binding Player.Experience}"
+                            Value="{Binding Player.Experience}"
+                            MaxValue="{Binding Player.ExperienceToNextLevel}"
+                            ProgressColor="{DynamicResource AccentColor}"
+                            TrackColor="{DynamicResource BorderColor}"
+                            BarHeight="6"
+                            Animated="True"
+                            Margin="0,6,0,4"/>
+                        <Label Style="{StaticResource CaptionLabel}" FontSize="10">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Player.Experience, StringFormat='{0:N0}'}"/>
+                                    <Span Text=" / "/>
+                                    <Span Text="{Binding Player.ExperienceToNextLevel, StringFormat='{0:N0}'}"/>
+                                    <Span Text=" XP"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Gold -->
+                <Border Style="{StaticResource SciFiCard}" 
+                        Margin="2"
+                        HeightRequest="150"
+                        WidthRequest="150">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="CREDITS" Style="{StaticResource CaptionLabel}" Margin="0,0,0,4"/>
+                        <Label Text="{Binding Player.Gold, Converter={StaticResource GoldFmt}}"
+                               Style="{StaticResource GoldLabel}"
+                               FontSize="22"/>
+                        <Label Style="{StaticResource CaptionLabel}" FontSize="10" Margin="0,8,0,0">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="RANK  #"/>
+                                    <Span Text="{Binding Player.Rank}"
+                                          TextColor="{DynamicResource AccentColor}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Missions -->
+                <Border Style="{StaticResource SciFiCard}" 
+                        Margin="2"
+                        HeightRequest="150"
+                        WidthRequest="150">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="MISSIONS" Style="{StaticResource CaptionLabel}" Margin="0,0,0,4"/>
+                        <Label Text="{Binding Player.MissionsCompleted}"
+                               Style="{StaticResource HeroLabel}"
+                               FontSize="36"/>
+                        <Label Style="{StaticResource CaptionLabel}" FontSize="10" Margin="0,8,0,0">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="DAYS ACTIVE  "/>
+                                    <Span Text="{Binding Player.DaysActive}"
+                                          TextColor="{DynamicResource AccentColor}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Skill Points -->
+                <Border Style="{StaticResource SciFiCard}" 
+                        Margin="2"
+                        HeightRequest="150"
+                        WidthRequest="150">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="SKILL PTS" Style="{StaticResource CaptionLabel}" Margin="0,0,0,4"/>
+                        <Label Text="{Binding Player.SkillPoints}"
+                               Style="{StaticResource HeroLabel}"
+                               FontSize="36"/>
+                        <Label Text="POINTS AVAILABLE"
+                               Style="{StaticResource CaptionLabel}"
+                               FontSize="10" Margin="0,8,0,0"/>
+                    </VerticalStackLayout>
+                </Border>
+            </FlexLayout>
+
+            <!-- ── Vitals + Stats ── -->
+            <Grid Grid.Row="2" Margin="0,0,0,16"
+                  ColumnDefinitions="*,16,*" ColumnSpacing="0">
+
+                <!-- Vitals -->
+                <Border Grid.Column="0" Style="{StaticResource SciFiCard}">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="VITALS" Style="{StaticResource SectionLabel}"
+                               FontSize="15" Margin="0,0,0,14"/>
+
+                        <Label Style="{StaticResource CaptionLabel}" Margin="0,0,0,4">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="HEALTH  "/>
+                                    <Span Text="{Binding Player.HealthPoints}"
+                                          TextColor="{DynamicResource SuccessColor}"/>
+                                    <Span Text=" / "/>
+                                    <Span Text="{Binding Player.MaxHealthPoints}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <!--<ProgressBar Style="{StaticResource HealthBar}"
+                                     Progress="{Binding Player.HealthProgress}"
+                                     Margin="0,0,0,12"/>-->
+                        <controls:SciFiProgressBarView
+                            Progress="{Binding Player.HealthPoints}"
+                            Value="{Binding Player.HealthPoints}"
+                            MaxValue="{Binding Player.MaxHealthPoints}"
+                            ProgressColor="{DynamicResource AccentColor}"
+                            TrackColor="{DynamicResource BorderColor}"
+                            BarHeight="6"
+                            Animated="True"
+                            Margin="0,0,0,12"/>
+
+                        <Label Style="{StaticResource CaptionLabel}" Margin="0,0,0,4">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="ENERGY  "/>
+                                    <Span Text="{Binding Player.EnergyPoints}"
+                                          TextColor="{DynamicResource AccentColor}"/>
+                                    <Span Text=" / "/>
+                                    <Span Text="{Binding Player.MaxEnergyPoints}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                        <!--<ProgressBar Style="{StaticResource SciFiProgressBar}"
+                                     Progress="{Binding Player.EnergyProgress}"
+                                     Margin="0,0,0,12"/>-->
+                        <controls:SciFiProgressBarView
+                            Progress="{Binding Player.EnergyPoints}"
+                            Value="{Binding Player.EnergyPoints}"
+                            MaxValue="{Binding Player.MaxEnergyPoints}"
+                            ProgressColor="{DynamicResource AccentColor}"
+                            TrackColor="{DynamicResource BorderColor}"
+                            BarHeight="6"
+                            Animated="True"
+                            Margin="0,0,0,12"/>
+
+                        <BoxView Style="{StaticResource HorizontalDivider}"/>
+                        <Label Text="&#xFBB2;"
+                                FontFamily="GameIcons"
+                                FontSize="50"
+                                HorizontalOptions="Center"
+                                TextColor="{DynamicResource AccentColor}"/>
+                        <Label Text="{Binding Player.Faction}"
+                               Style="{StaticResource AccentLabel}"
+                                HorizontalOptions="Center"
+                               FontSize="25" Margin="0,8,0,0"/>
+                        <Label Text="{Binding Player.Username}"
+                            Style="{StaticResource MutedLabel}"
+                            HorizontalOptions="Center"
+                            FontSize="12"/>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Combat Stats -->
+                <Border Grid.Column="2" Style="{StaticResource SciFiCard}">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="COMBAT STATS" Style="{StaticResource SectionLabel}"
+                               FontSize="15" Margin="0,0,0,14"/>
+
+                        <!-- Stat Row Helper — repeated for each stat -->
+                        <!-- STRENGTH -->
+                        <Grid Margin="0,0,0,8" ColumnDefinitions="*,40">
+                            <VerticalStackLayout Grid.Column="0" Spacing="0">
+                                <Label Text="STRENGTH" Style="{StaticResource CaptionLabel}" FontSize="10"/>
+                                <!--<ProgressBar Style="{StaticResource SciFiProgressBar}"
+                                             Margin="0,3,8,0"
+                                             Progress="{Binding Player.Stats.StrengthProgress}"/>-->
+
+                                <controls:SciFiProgressBarView
+                                    Progress="{Binding Player.Stats.Strength}"
+                                    Value="{Binding Player.Stats.Strength}"
+                                    MaxValue="100"
+                                    ProgressColor="{DynamicResource AccentColor}"
+                                    TrackColor="{DynamicResource BorderColor}"
+                                    BarHeight="6"
+                                    Animated="True"
+                                    Margin="0,3,8,0"/>
+
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Player.Stats.Strength}"
+                                   Style="{StaticResource AccentLabel}"
+                                   VerticalOptions="End"/>
+                        </Grid>
+
+                        <!-- AGILITY -->
+                        <Grid Margin="0,0,0,8" ColumnDefinitions="*,40">
+                            <VerticalStackLayout Grid.Column="0" Spacing="0">
+                                <Label Text="AGILITY" Style="{StaticResource CaptionLabel}" FontSize="10"/>
+                                <!--<ProgressBar Style="{StaticResource SciFiProgressBar}"
+                                             Margin="0,3,8,0"
+                                             Progress="{Binding Player.Stats.AgilityProgress}"/>-->
+
+                                <controls:SciFiProgressBarView
+                                    Progress="{Binding Player.Stats.Agility}"
+                                    Value="{Binding Player.Stats.Agility}"
+                                    MaxValue="100"
+                                    ProgressColor="{DynamicResource AccentColor}"
+                                    TrackColor="{DynamicResource BorderColor}"
+                                    BarHeight="6"
+                                    Animated="True"
+                                    Margin="0,3,8,0"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Player.Stats.Agility}"
+                                   Style="{StaticResource AccentLabel}"
+                                   VerticalOptions="End"/>
+                        </Grid>
+
+                        <!-- INTELLIGENCE -->
+                        <Grid Margin="0,0,0,8" ColumnDefinitions="*,40">
+                            <VerticalStackLayout Grid.Column="0" Spacing="0">
+                                <Label Text="INTELLIGENCE" Style="{StaticResource CaptionLabel}" FontSize="10"/>
+                                <!--<ProgressBar Style="{StaticResource SciFiProgressBar}"
+                                             Margin="0,3,8,0"
+                                             Progress="{Binding Player.Stats.IntelligenceProgress}"/>-->
+
+                                <controls:SciFiProgressBarView
+                                    Progress="{Binding Player.Stats.Intelligence}"
+                                    Value="{Binding Player.Stats.Intelligence}"
+                                    MaxValue="100"
+                                    ProgressColor="{DynamicResource AccentColor}"
+                                    TrackColor="{DynamicResource BorderColor}"
+                                    BarHeight="6"
+                                    Animated="True"
+                                    Margin="0,3,8,0"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Player.Stats.Intelligence}"
+                                   Style="{StaticResource AccentLabel}"
+                                   VerticalOptions="End"/>
+                        </Grid>
+
+                        <!-- DEFENSE -->
+                        <Grid Margin="0,0,0,8" ColumnDefinitions="*,40">
+                            <VerticalStackLayout Grid.Column="0" Spacing="0">
+                                <Label Text="DEFENSE" Style="{StaticResource CaptionLabel}" FontSize="10"/>
+                                <!--<ProgressBar Style="{StaticResource SciFiProgressBar}"
+                                             Margin="0,3,8,0"
+                                             Progress="{Binding Player.Stats.DefenseProgress}"/>-->
+                                <controls:SciFiProgressBarView
+                                    Progress="{Binding Player.Stats.Defense}"
+                                    Value="{Binding Player.Stats.Defense}"
+                                    MaxValue="100"
+                                    ProgressColor="{DynamicResource AccentColor}"
+                                    TrackColor="{DynamicResource BorderColor}"
+                                    BarHeight="6"
+                                    Animated="True"
+                                    Margin="0,3,8,0"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Player.Stats.Defense}"
+                                   Style="{StaticResource AccentLabel}"
+                                   VerticalOptions="End"/>
+                        </Grid>
+
+                        <!-- STEALTH -->
+                        <Grid Margin="0,0,0,8" ColumnDefinitions="*,40">
+                            <VerticalStackLayout Grid.Column="0" Spacing="0">
+                                <Label Text="STEALTH" Style="{StaticResource CaptionLabel}" FontSize="10"/>
+                                <!--<ProgressBar Style="{StaticResource SciFiProgressBar}"
+                                             Margin="0,3,8,0"
+                                             Progress="{Binding Player.Stats.StealthProgress}"/>-->
+                                <controls:SciFiProgressBarView
+                                    Progress="{Binding Player.Stats.Stealth}"
+                                    Value="{Binding Player.Stats.Stealth}"
+                                    MaxValue="100"
+                                    ProgressColor="{DynamicResource AccentColor}"
+                                    TrackColor="{DynamicResource BorderColor}"
+                                    BarHeight="6"
+                                    Animated="True"
+                                    Margin="0,3,8,0"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Player.Stats.Stealth}"
+                                   Style="{StaticResource AccentLabel}"
+                                   VerticalOptions="End"/>
+                        </Grid>
+
+                        <!-- HACKING -->
+                        <Grid ColumnDefinitions="*,40">
+                            <VerticalStackLayout Grid.Column="0" Spacing="0">
+                                <Label Text="HACKING" Style="{StaticResource CaptionLabel}" FontSize="10"/>
+                                <!--<ProgressBar Style="{StaticResource SciFiProgressBar}"
+                                             Margin="0,3,8,0"
+                                             Progress="{Binding Player.Stats.HackingProgress}"/>-->
+                                <controls:SciFiProgressBarView
+                                    Progress="{Binding Player.Stats.Hacking}"
+                                    Value="{Binding Player.Stats.Hacking}"
+                                    MaxValue="100"
+                                    ProgressColor="{DynamicResource AccentColor}"
+                                    TrackColor="{DynamicResource BorderColor}"
+                                    BarHeight="6"
+                                    Animated="True"
+                                    Margin="0,3,8,0"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="{Binding Player.Stats.Hacking}"
+                                   Style="{StaticResource AccentLabel}"
+                                   VerticalOptions="End"/>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- ── Active Loadout + Skills ── -->
+            <Grid Grid.Row="3" ColumnDefinitions="*,16,*" ColumnSpacing="0">
+
+                <!-- Equipped Items -->
+                <Border Grid.Column="0" Style="{StaticResource SciFiCard}">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="ACTIVE LOADOUT" Style="{StaticResource SectionLabel}"
+                               FontSize="15" Margin="0,0,0,14"/>
+                        <VerticalStackLayout BindableLayout.ItemsSource="{Binding EquippedItems}"
+                                             Spacing="0">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,0,0,8"
+                                            Padding="10,8"
+                                            BackgroundColor="#22000A14"
+                                            StrokeThickness="1"
+                                            Stroke="{DynamicResource BorderColor}">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="{DynamicResource CornerSM}"/>
+                                        </Border.StrokeShape>
+                                        <Grid ColumnDefinitions="Auto,*">
+                                            <Label Grid.Column="0"
+                                                   Text="{Binding IconGlyph}"
+                                                   FontFamily="GameIcons"
+                                                   FontSize="22"
+                                                   TextColor="{DynamicResource AccentColor}"
+                                                   VerticalOptions="Center"
+                                                   Margin="0,0,10,0"/>
+                                            <VerticalStackLayout Grid.Column="1"
+                                                                 VerticalOptions="Center"
+                                                                 Spacing="0">
+                                                <Label Text="{Binding Name}"
+                                                       Style="{StaticResource CardLabel}"
+                                                       FontSize="13"/>
+                                                <Label Style="{StaticResource CaptionLabel}" FontSize="10">
+                                                    <Label.FormattedText>
+                                                        <FormattedString>
+                                                            <Span Text="LV."/>
+                                                            <Span Text="{Binding Level}"/>
+                                                            <Span Text="  "/>
+                                                            <Span Text="{Binding Rarity}"/>
+                                                        </FormattedString>
+                                                    </Label.FormattedText>
+                                                </Label>
+                                            </VerticalStackLayout>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Active Skills -->
+                <Border Grid.Column="2" Style="{StaticResource SciFiCard}">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="ACTIVE SKILLS" Style="{StaticResource SectionLabel}"
+                               FontSize="15" Margin="0,0,0,14"/>
+                        <FlexLayout BindableLayout.ItemsSource="{Binding ActiveSkills}"
+                                    Wrap="Wrap"
+                                    Direction="Row">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="5,0,8,8"
+                                            WidthRequest="90"
+                                            HeightRequest="90"
+                                            Padding="8,10"
+                                            BackgroundColor="#22000A14"
+                                            StrokeThickness="1"
+                                            Stroke="{DynamicResource BorderColor}">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="{DynamicResource CornerSM}"/>
+                                        </Border.StrokeShape>
+                                        <VerticalStackLayout HorizontalOptions="Center" Spacing="0">
+                                            <Label Text="{Binding IconGlyph}"
+                                                   FontFamily="GameIcons"
+                                                   FontSize="24"
+                                                   HorizontalOptions="Center"
+                                                   TextColor="{DynamicResource AccentColor}"/>
+                                            <Label Text="{Binding Name}"
+                                                   Style="{StaticResource CaptionLabel}"
+                                                   FontSize="9"
+                                                   LineBreakMode="WordWrap"
+                                                   HorizontalTextAlignment="Center"
+                                                   Margin="0,4,0,0"/>
+                                            <Label HorizontalOptions="Center"
+                                                   Style="{StaticResource AccentLabel}"
+                                                   FontSize="9">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="LV."/>
+                                                        <Span Text="{Binding Level}"/>
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+        </Grid>
+    </ScrollView>
+</ContentView>

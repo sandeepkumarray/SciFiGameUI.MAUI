@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SciFiGameUI.MAUI.Views.LoaderPage"
+             xmlns:conv="clr-namespace:SciFiGameUI.MAUI.Converters"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             Shell.NavBarIsVisible="False"
+             NavigationPage.HasNavigationBar="False"
+             BackgroundColor="{DynamicResource BgDeepColor}"
+             Title="LoaderPage">
+    <Border Grid.Column="1" Background="{DynamicResource BgSurfaceColor}">
+        <Grid x:Name="RootGrid" BackgroundColor="Transparent">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="100"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- ── Ambient glow + spinner (all drawn together for perf) ── -->
+            <GraphicsView x:Name="SpinnerView"
+                      Grid.Row="0" Grid.RowSpan="2"
+                      InputTransparent="True" Margin="0"/>
+
+            <!-- Spinner canvas placeholder (sized, drawn by GraphicsView above) -->
+           
+            <!-- ── Centre content ── -->
+            <VerticalStackLayout Grid.Row="2"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="0">
+
+                <!-- Game title -->
+                <Label Text="NOVA"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   FontFamily="Consolas"
+                   TextColor="{DynamicResource AccentColor}"
+                   HorizontalOptions="Center">
+                    <Label.Shadow>
+                        <Shadow Brush="{DynamicResource AccentColor}"
+                            Offset="0,0" Radius="12" Opacity="0.85"/>
+                    </Label.Shadow>
+                </Label>
+
+                <Label Text="TACTICAL INTERFACE v2.1"
+                   FontSize="10"
+                   FontFamily="Consolas"
+                   TextColor="{DynamicResource TextMutedColor}"
+                   HorizontalOptions="Center"
+                   Margin="0,4,0,0"/>
+
+                <!-- Status text — pulsed in code-behind -->
+                <Label x:Name="StatusLabel"
+                   Text="{Binding StatusText}"
+                   FontSize="11"
+                   FontFamily="Consolas"
+                   TextColor="{DynamicResource TextSecondaryColor}"
+                   HorizontalOptions="Center"
+                   Margin="0,22,0,0"
+                   Opacity="0.4"/>
+            </VerticalStackLayout>
+
+            <!-- ── Bottom progress bar section ── -->
+            <Border Grid.Row="3"
+                BackgroundColor="{DynamicResource BgCardColor}"
+                Stroke="{DynamicResource BorderColor}"
+                StrokeThickness="1"
+                Padding="24,16">
+                <Border.StrokeShape>
+                    <!-- Top border only — achieved by clipping top stroke via shape -->
+                    <RoundRectangle CornerRadius="0,0,12,12"/>
+                </Border.StrokeShape>
+
+                <Grid RowSpacing="0">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Progress label row -->
+                    <Grid Grid.Row="0" Margin="0,0,0,8"
+                      ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                           Text="SYSTEM BOOT SEQUENCE"
+                           FontSize="9"
+                           FontFamily="Consolas"
+                           TextColor="{DynamicResource TextMutedColor}"
+                           VerticalOptions="Center"/>
+                        <Label Grid.Column="1"
+                           x:Name="ProgressLabel"
+                           FontSize="13"
+                           FontFamily="Consolas"
+                           TextColor="{DynamicResource AccentColor}"
+                           VerticalOptions="Center">
+                            <Label.Shadow>
+                                <Shadow Brush="{DynamicResource AccentColor}"
+                                    Offset="0,0" Radius="6" Opacity="0.7"/>
+                            </Label.Shadow>
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="{Binding Progress}"/>
+                                    <Span Text="%"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </Grid>
+
+                    <!-- Progress track -->
+                    <Grid x:Name="ProgressTrack"
+                      Grid.Row="1"
+                      HeightRequest="8"
+                      SizeChanged="ProgressTrack_SizeChanged">
+
+                        <!-- Background track -->
+                        <Border BackgroundColor="{DynamicResource BorderColor}"
+                            HeightRequest="8"
+                            StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="4"/>
+                            </Border.StrokeShape>
+                        </Border>
+
+                        <!-- Gradient fill -->
+                        <Border x:Name="ProgressFill"
+                            HeightRequest="8"
+                            WidthRequest="0"
+                            HorizontalOptions="Start"
+                            StrokeThickness="0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="4"/>
+                            </Border.StrokeShape>
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="{DynamicResource AccentDarkColor}" Offset="0"/>
+                                    <GradientStop Color="{DynamicResource AccentColor}"     Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Border.Shadow>
+                                <Shadow Brush="{DynamicResource AccentColor}"
+                                    Offset="0,0" Radius="8" Opacity="0.8"/>
+                            </Border.Shadow>
+                        </Border>
+                    </Grid>
+
+                    <!-- Segment tick marks — 10 equal columns -->
+                    <Grid Grid.Row="2" Margin="0,6,0,0"
+                      ColumnSpacing="2"
+                      ColumnDefinitions="*,*,*,*,*,*,*,*,*,*">
+                        <BoxView Grid.Column="0" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                        <BoxView Grid.Column="1" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                        <BoxView Grid.Column="2" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                        <BoxView Grid.Column="3" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                        <BoxView Grid.Column="4" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                        <BoxView Grid.Column="5" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                        <BoxView Grid.Column="6" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                        <BoxView Grid.Column="7" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                        <BoxView Grid.Column="8" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                        <BoxView Grid.Column="9" HeightRequest="3" Color="{DynamicResource BorderColor}" Opacity="0.5" VerticalOptions="Center"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</ContentPage>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SciFiGameUI.MAUI.Views.PopupContentView"
+             xmlns:conv="clr-namespace:SciFiGameUI.MAUI.Converters"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             xmlns:controls="clr-namespace:SciFiGameUI.MAUI.Controls"
+             xmlns:behaviors="clr-namespace:SciFiGameUI.MAUI.Behaviors"
+           xmlns:models="clr-namespace:SciFiGameUI.MAUI.Models"
+           Background="{DynamicResource BgSurfaceColor}">
+    <Border Background="{DynamicResource BgSurfaceColor}" 
+            Stroke="{DynamicResource BorderColor}"
+            StrokeThickness="1">
+        <Grid Margin="0" RowSpacing="0" ColumnSpacing="0">
+            <Grid.Resources>
+                <conv:TierToBrushConverter x:Key="TierBrush"/>
+                <toolkit:InvertedBoolConverter x:Key="InvertBool"/>
+            </Grid.Resources>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Button Grid.Row="0"
+                Style="{StaticResource DangerButton}"
+                FontSize="8" HeightRequest="15" WidthRequest="15"
+                Margin="0,0,10,0"
+                HorizontalOptions="End"
+                VerticalOptions="Center"
+                Clicked="Close_Clicked"/>
+
+            <Border x:Name="PageHost" Grid.Row="1" 
+         StrokeThickness="0"
+         Stroke="{DynamicResource BorderColor}"
+                Background="Transparent">
+            </Border>
+        </Grid>
+    </Border>
+</toolkit:Popup>

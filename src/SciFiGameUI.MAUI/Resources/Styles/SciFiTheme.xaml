@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ACCENT (runtime-switchable) -->
+    <Color x:Key="AccentColor">#FF00BFFF</Color>
+    <Color x:Key="AccentDarkColor">#FF0080AA</Color>
+    <Color x:Key="AccentGlowColor">#6600BFFF</Color>
+
+    <Color x:Key="AccentColorDark">#1D4ED8</Color>
+    <Color x:Key="AccentColorLight">#60A5FA</Color>
+    <Color x:Key="AccentColorSoft">#143B82F6</Color>
+    <Color x:Key="AccentFaintColor">#280080FF</Color>
+
+    <!-- BACKGROUNDS -->
+    <Color x:Key="BgDeepColor">#E6000000</Color>
+    <Color x:Key="BgSurfaceColor">#CC050A14</Color>
+    <Color x:Key="BgCardColor">#99080E1A</Color>
+    <Color x:Key="BgSidebarColor">#CC020710</Color>
+    <Color x:Key="BorderColor">#4400BFFF</Color>
+    <Color x:Key="BorderBrightColor">#9900BFFF</Color>
+
+    <!-- TEXT -->
+    <Color x:Key="TextPrimaryColor">#FFE8F4FF</Color>
+    <Color x:Key="TextSecondaryColor">#FF8BAAB8</Color>
+    <Color x:Key="TextMutedColor">#709EB8</Color>
+    <Color x:Key="TextAccentColor">#FF00BFFF</Color>
+
+    <!-- STATUS -->
+    <Color x:Key="SuccessColor">#FF00FF88</Color>
+    <Color x:Key="WarningColor">#FFFFAA00</Color>
+    <Color x:Key="DangerColor">#FFFF3355</Color>
+    <Color x:Key="GoldColor">#FFFFD700</Color>
+
+    <!-- BRUSHES -->
+    <SolidColorBrush x:Key="AccentBrush"       Color="{DynamicResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentDarkBrush"   Color="{DynamicResource AccentDarkColor}"/>
+    <SolidColorBrush x:Key="BgDeepBrush"       Color="{DynamicResource BgDeepColor}"/>
+    <SolidColorBrush x:Key="BgSurfaceBrush"    Color="{DynamicResource BgSurfaceColor}"/>
+    <SolidColorBrush x:Key="BgCardBrush"       Color="{DynamicResource BgCardColor}"/>
+    <SolidColorBrush x:Key="BgSidebarBrush"    Color="{DynamicResource BgSidebarColor}"/>
+    <SolidColorBrush x:Key="BorderBrush"       Color="{DynamicResource BorderColor}"/>
+    <SolidColorBrush x:Key="BorderBrightBrush" Color="{DynamicResource BorderBrightColor}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush"  Color="{DynamicResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{DynamicResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextMutedBrush"    Color="{DynamicResource TextMutedColor}"/>
+    <SolidColorBrush x:Key="TextAccentBrush"   Color="{DynamicResource TextAccentColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush"      Color="{DynamicResource SuccessColor}"/>
+    <SolidColorBrush x:Key="WarningBrush"      Color="{DynamicResource WarningColor}"/>
+    <SolidColorBrush x:Key="DangerBrush"       Color="{DynamicResource DangerColor}"/>
+    <SolidColorBrush x:Key="GoldBrush"         Color="{DynamicResource GoldColor}"/>
+
+    <!-- GRADIENT BRUSHES -->
+    <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="{DynamicResource AccentDarkColor}" Offset="0"/>
+        <GradientStop Color="{DynamicResource AccentColor}"     Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="SidebarGradientBrush" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#CC020710" Offset="0"/>
+        <GradientStop Color="#E6000508" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- EFFECTS -->
+    <!-- Accent glow -->
+    <Shadow x:Key="AccentGlowEffect"
+            Brush="{DynamicResource AccentColor}"
+            Radius="12"
+            Opacity="0.6"
+            Offset="0,0" />
+
+    <!-- Text glow -->
+    <Shadow x:Key="TextGlowEffect"
+            Brush="{DynamicResource AccentColor}"
+            Radius="6"
+            Opacity="0.8"
+            Offset="0,0" />
+
+    <!-- Card shadow -->
+    <Shadow x:Key="CardShadow"
+            Brush="Black"
+            Radius="20"
+            Opacity="0.5"
+            Offset="0,4" />
+
+    <!-- Gold glow -->
+    <Shadow x:Key="GoldGlowEffect"
+            Brush="{DynamicResource GoldColor}"
+            Radius="8"
+            Opacity="0.7"
+            Offset="0,0" />
+    
+    <!-- TYPOGRAPHY -->
+    <sys:Double x:Key="FontSizeXS">10</sys:Double>
+    <sys:Double x:Key="FontSizeSM">12</sys:Double>
+    <sys:Double x:Key="FontSizeBase">14</sys:Double>
+    <sys:Double x:Key="FontSizeMD">16</sys:Double>
+    <sys:Double x:Key="FontSizeLG">18</sys:Double>
+    <sys:Double x:Key="FontSizeXL">22</sys:Double>
+    <sys:Double x:Key="FontSizeDisplay">28</sys:Double>
+    <sys:Double x:Key="FontSizeHero">36</sys:Double>
+
+    <!-- CORNER RADII -->
+    <CornerRadius x:Key="CornerSM">4</CornerRadius>
+    <CornerRadius x:Key="CornerMD">8</CornerRadius>
+    <CornerRadius x:Key="CornerLG">12</CornerRadius>
+</ResourceDictionary>

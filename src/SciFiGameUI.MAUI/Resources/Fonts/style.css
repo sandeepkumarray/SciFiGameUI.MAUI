@@ -1,0 +1,21 @@
+/* 1. Define the custom font */
+@font-face {
+    font-family: 'MyCustomFont';
+    src: url('./materialicons.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* 2. Apply the font to HTML elements */
+body {
+    font-family: 'MyCustomFont', sans-serif;
+}
+
+h1 {
+    font-family: 'MyCustomFont', serif;
+}
+
+
+.glyph{
+	font-size: xxx-large;
+}
