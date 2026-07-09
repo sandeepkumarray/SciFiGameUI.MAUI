@@ -37,7 +37,7 @@ public class ThemeService : IThemeService
         dict["AccentColor"] = color;
         dict["AccentDarkColor"] = dark;
         dict["TextAccentColor"] = color;
-        dict["BorderColor"] = Color.FromRgba(color.Red, color.Green, color.Blue, 68);
+        dict["BorderColor"] = Color.FromRgba(color.Red, color.Green, color.Blue, 68f / 255f);
         dict["BorderBrightColor"] = Color.FromRgba(color.Red, color.Green, color.Blue, 153);
     }
 }

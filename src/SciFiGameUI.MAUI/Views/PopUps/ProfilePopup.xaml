@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                x:Class="SciFiGameUI.MAUI.Views.PopUps.ProfilePopup"
+                xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+                BackgroundColor="Transparent"
+                HeightRequest="400"
+                WidthRequest="200"
+                VerticalOptions="Start" 
+                HorizontalOptions="End"
+                xmlns:controls="clr-namespace:SciFiGameUI.MAUI.Controls"
+                Background="{DynamicResource BgSurfaceColor}"
+                CanBeDismissedByTappingOutsideOfPopup="True">
+    <Border Grid.Column="0"
+             Background="{DynamicResource SidebarGradientColor}"
+             Stroke="{DynamicResource BorderColor}"
+             StrokeThickness="0">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <!-- Player card -->
+                <RowDefinition Height="Auto"/>
+                <!-- Divider -->
+                <RowDefinition Height="*"/>
+                <!-- Nav items -->
+                <RowDefinition Height="Auto"/>
+                <!-- Bottom section -->
+            </Grid.RowDefinitions>
+
+            <VerticalStackLayout Spacing="0"
+                                 Grid.Row="0"
+                                 Margin="12,16,12,0"
+                                 Padding="12,12">
+
+                <!-- Avatar ring -->
+                <Grid HorizontalOptions="Center" Margin="0,0,0,10">
+                    <Border WidthRequest="52" HeightRequest="52"
+                                BackgroundColor="Transparent"
+                                Stroke="{DynamicResource AccentColor}"
+                                StrokeThickness="1.5"
+                                Shadow="{DynamicResource AccentGlowShadow}">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="26"/>
+                        </Border.StrokeShape>
+                    </Border>
+
+                    <Border WidthRequest="46" HeightRequest="46"
+                                StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="23"/>
+                        </Border.StrokeShape>
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="{DynamicResource AccentDarkColor}" Offset="0"/>
+                                <GradientStop Color="#CC000A18" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+
+                    <Label Text="{Binding Player.UsernameInitial}"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource AccentColor}"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               FontFamily="Consolas"/>
+                </Grid>
+
+                <Label Text="{Binding Player.Username}"
+                           Style="{StaticResource CardLabel}"
+                           FontSize="13"
+                           HorizontalTextAlignment="Center"/>
+
+                <Label Text="{Binding Player.CallSign}"
+                           Style="{StaticResource CaptionLabel}"
+                           FontSize="10"
+                           HorizontalTextAlignment="Center"
+                           Margin="0,2,0,6"/>
+
+                <!-- Faction badge -->
+                <Border HorizontalOptions="Center"
+                            Padding="8,3"
+                            StrokeThickness="0"
+                            BackgroundColor="{DynamicResource AccentFadeColor}">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="{DynamicResource CornerSM}"/>
+                    </Border.StrokeShape>
+                    <Label Text="{Binding Player.Faction}"
+                               Style="{StaticResource AccentLabel}"
+                               FontSize="9"
+                               HorizontalTextAlignment="Center"/>
+                </Border>
+
+                <!-- Level / XP -->
+                <Grid Margin="0,8,0,4"
+                            ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                               Text="LV"
+                               Style="{StaticResource CaptionLabel}"
+                               FontSize="10"
+                               VerticalOptions="Center"/>
+                    <Label Grid.Column="1"
+                               Text="{Binding Player.Level}"
+                               Style="{StaticResource AccentLabel}"
+                               FontSize="13"
+                               FontAttributes="Bold"/>
+                </Grid>
+
+                <controls:SciFiProgressBarView
+                                Progress="{Binding Player.Experience}"
+                                Value="{Binding Player.Experience}"
+                                MaxValue="{Binding Player.ExperienceToNextLevel}"
+                                ProgressColor="{DynamicResource AccentColor}"
+                                TrackColor="{DynamicResource BorderColor}"
+                                BarHeight="6"
+                                Animated="True"
+                                Margin="0,6,0,4"/>
+
+                <!-- Gold display -->
+                <HorizontalStackLayout HorizontalOptions="Center"
+                               Margin="0,8,0,0"
+                               Spacing="0">
+                    <Label Text="◈ "
+                               TextColor="{DynamicResource GoldColor}"
+                               FontFamily="Consolas"
+                               FontSize="12"/>
+                    <Label Text="{Binding Player.Gold, StringFormat='{0:N0}'}"
+                               TextColor="{DynamicResource GoldColor}"
+                               FontFamily="Consolas"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               Shadow="{DynamicResource GoldGlowEffect}"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+            <!-- Player card -->
+            <!--<Border Grid.Row="0"
+                    Margin="12,16,12,0"
+                    Padding="12,12"
+                    BackgroundColor="{DynamicResource BgCardColor}"
+                    Stroke="{DynamicResource BorderColor}"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="{DynamicResource CornerMD}"/>
+                </Border.StrokeShape>
+
+            </Border>-->
+
+            <!-- Divider -->
+            <VerticalStackLayout Grid.Row="1" Margin="12,14,12,6">               
+                <Rectangle Style="{StaticResource HorizontalDivider}" Margin="0"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Border>
+</toolkit:Popup>

@@ -23,7 +23,7 @@
 
         <!-- ── Popup card — fills screen with a margin ── -->
         <Border x:Name="PopupCard"
-                StrokeThickness="1"
+                StrokeThickness="0"
                 Stroke="{DynamicResource BorderBrush}"
                 HorizontalOptions="Fill"
                 VerticalOptions="Fill"
@@ -62,135 +62,64 @@
                     <!-- Unlock bar     -->
                 </Grid.RowDefinitions>
 
-                <HorizontalStackLayout Grid.Row="0"
-                               Margin="10,10,0,16" Spacing="0">
+                <HorizontalStackLayout 
+                    Grid.Row="0"
+                    Margin="10,10,0,16" Spacing="0">
                     <Label Text="INVENTORY"
-                               Style="{StaticResource SectionLabel}"
-                               FontSize="{OnIdiom Phone=16, Tablet=18, Default=20}">
+                           Style="{StaticResource SectionLabel}"
+                           FontSize="{OnIdiom Phone=16, Tablet=18, Default=20}">
                         <Label.Shadow>
                             <Shadow Brush="{DynamicResource AccentBrush}"
                                         Offset="0,0" Radius="10" Opacity="0.7"/>
                         </Label.Shadow>
                     </Label>
+                    
+                    <Label Margin="20,0,0,0" 
+                   VerticalOptions="Center" HorizontalOptions="End"
+                           Style="{StaticResource CaptionLabel}">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="SLOTS USED: "/>
+                                <Span Text="{Binding UsedSlots}"/>
+                                <Span Text=" / "
+                                      TextColor="{DynamicResource TextMutedBrush}"
+                                      FontSize="10"/>
+                                <Span Text="{Binding UnlockedSlots}"
+                                      TextColor="{DynamicResource TextMutedBrush}"
+                                      FontSize="10"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    
                 </HorizontalStackLayout>
 
-                <!-- ═══════════════════════════════
-                     TITLE BAR
-                     ═══════════════════════════════ -->
-
-
-                <!-- ═══════════════════════════════
-                     STATS BAR
-                     ═══════════════════════════════ -->
-                <Border Grid.Row="1"
-                        BackgroundColor="{DynamicResource BgCardBrush}"
-                        Stroke="{DynamicResource BorderBrush}"
-                        StrokeThickness="1"
-                        Padding="{OnIdiom Phone='12,8', Default='20,10'}">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="0"/>
-                    </Border.StrokeShape>
-
-                    <!-- Responsive: stack vertically on phone, row on tablet/desktop -->
-                    <Grid ColumnDefinitions="Auto,1,Auto,1,*,Auto"
-                          ColumnSpacing="0">
-
-                        <!-- Slots used -->
-                        <VerticalStackLayout Grid.Column="0"
-                                             HorizontalOptions="Center"
-                                             Spacing="1"
-                                             Margin="0,0,12,0">
-                            <Label Text="SLOTS USED"
-                                   Style="{StaticResource CaptionLabel}"
-                                   FontSize="9"
-                                   HorizontalOptions="Center"/>
-                            <Label HorizontalOptions="Center"
-                                   Style="{StaticResource AccentLabel}"
-                                   FontSize="{OnIdiom Phone=13, Default=16}">
-                                <Label.FormattedText>
-                                    <FormattedString>
-                                        <Span Text="{Binding UsedSlots}"/>
-                                        <Span Text=" / "
-                                              TextColor="{DynamicResource TextMutedBrush}"
-                                              FontSize="10"/>
-                                        <Span Text="{Binding UnlockedSlots}"
-                                              TextColor="{DynamicResource TextMutedBrush}"
-                                              FontSize="10"/>
-                                    </FormattedString>
-                                </Label.FormattedText>
-                            </Label>
-                        </VerticalStackLayout>
-
-                        <BoxView Grid.Column="1" WidthRequest="1"
-                                 Color="{DynamicResource BorderBrush}"
-                                 VerticalOptions="Fill" Margin="0,4"/>
-
-                        <!-- Total value -->
-                        <VerticalStackLayout Grid.Column="2"
-                                             HorizontalOptions="Center"
+                <!-- Total value -->
+                <HorizontalStackLayout Grid.Row="1" Grid.Column="2"
+                                             HorizontalOptions="Start"
                                              Spacing="1"
                                              Margin="12,0">
-                            <Label Text="TOTAL VALUE"
-                                   Style="{StaticResource CaptionLabel}"
-                                   FontSize="9"
-                                   HorizontalOptions="Center"/>
-                            <Label Style="{StaticResource GoldLabel}"
+
+                    <Label Style="{StaticResource GoldLabel}"
                                    FontSize="{OnIdiom Phone=13, Default=16}"
                                    HorizontalOptions="Center">
-                                <Label.FormattedText>
-                                    <FormattedString>
-                                        <Span Text="{Binding TotalValue,
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="TOTAL VALUE " Style="{StaticResource CaptionLabel}"/>
+                                <Span Text="{Binding TotalValue,
                                                      StringFormat='{0:N0}'}"/>
-                                        <Span Text=" CR"
+                                <Span Text=" CR"
                                               FontSize="9"
                                               TextColor="{DynamicResource TextMutedBrush}"/>
-                                    </FormattedString>
-                                </Label.FormattedText>
-                            </Label>
-                        </VerticalStackLayout>
-
-                        <BoxView Grid.Column="3" WidthRequest="1"
-                                 Color="{DynamicResource BorderBrush}"
-                                 VerticalOptions="Fill" Margin="0,4"/>
-
-                        <!-- Capacity bar -->
-                        <VerticalStackLayout Grid.Column="4"
-                                             VerticalOptions="Center"
-                                             Spacing="4"
-                                             Margin="12,0">
-                            <Label Text="CAPACITY"
-                                   Style="{StaticResource CaptionLabel}"
-                                   FontSize="9"/>
-                            <controls:SciFiProgressBarView
-                                Value="{Binding UsedSlots}"
-                                MaxValue="{Binding UnlockedSlots}"
-                                ProgressColor="{DynamicResource AccentBrush}"
-                                TrackColor="{DynamicResource BorderBrush}"
-                                BarHeight="5"
-                                Animated="False"/>
-                        </VerticalStackLayout>
-
-                        <!-- Search -->
-                        <Border Grid.Column="5"
-                                x:Name="SearchBorder"
-                                Style="{StaticResource SciFiEntryBorder}"
-                                WidthRequest="{OnIdiom Phone=110, Default=160}"
-                                Margin="8,0,0,0">
-                            <Entry x:Name="SearchEntry"
-                                   Style="{StaticResource SciFiTextBox}"
-                                   Placeholder="SEARCH..."
-                                   HeightRequest="32"
-                                   Text="{Binding SearchText}"
-                                   Focused="Entry_Focused"
-                                   Unfocused="Entry_Unfocused"/>
-                        </Border>
-                    </Grid>
-                </Border>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    
+                </HorizontalStackLayout>
 
                 <!-- ═══════════════════════════════
                      CATEGORY FILTER
                      ═══════════════════════════════ -->
-                <ScrollView Grid.Row="2"
+                <!--<ScrollView Grid.Row="2"
                             Orientation="Horizontal"
                             HorizontalScrollBarVisibility="Never"
                             Padding="{OnIdiom Phone='10,8', Default='14,10'}">
@@ -208,7 +137,7 @@
                             </DataTemplate>
                         </BindableLayout.ItemTemplate>
                     </HorizontalStackLayout>
-                </ScrollView>
+                </ScrollView>-->
 
                 <!-- ═══════════════════════════════
                      SLOT LEGEND
@@ -237,7 +166,7 @@
                     <HorizontalStackLayout Spacing="5">
                         <Border WidthRequest="11" HeightRequest="11"
                                 BackgroundColor="#0A004C6E"
-                                Stroke="#22004C6E"
+                                Stroke="#b2b2b2"
                                 StrokeThickness="1"
                                 VerticalOptions="Center">
                             <Border.StrokeShape>
@@ -252,7 +181,7 @@
                     <HorizontalStackLayout Spacing="5">
                         <Border WidthRequest="11" HeightRequest="11"
                                 BackgroundColor="#1AFF3300"
-                                Stroke="#44FF3300"
+                                Stroke="#c05b5b"
                                 StrokeThickness="1"
                                 VerticalOptions="Center">
                             <Border.StrokeShape>
@@ -309,7 +238,7 @@
                                                                Default='6,8'}"
                                             Stroke="{Binding Item.Rarity,
                                                      Converter={StaticResource RarityColor}}"
-                                            StrokeThickness="1">
+                                            StrokeThickness="5">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="{DynamicResource CornerMD}"/>
                                         </Border.StrokeShape>
@@ -393,7 +322,7 @@
                                     <!-- ── EMPTY ── -->
                                     <Border IsVisible="{Binding IsEmpty}"
                                             StrokeThickness="1"
-                                            Stroke="#22004C6E">
+                                            Stroke="#b2b2b2">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="{DynamicResource CornerMD}"/>
                                         </Border.StrokeShape>
@@ -427,7 +356,7 @@
                                     <!-- ── LOCKED ── -->
                                     <Border IsVisible="{Binding IsLocked}"
                                             StrokeThickness="1"
-                                            Stroke="#44FF3300"
+                                            Stroke="#c05b5b"
                                             Opacity="0.55">
                                         <Border.StrokeShape>
                                             <RoundRectangle CornerRadius="{DynamicResource CornerMD}"/>
@@ -450,10 +379,10 @@
                                                    HorizontalOptions="Center"
                                                    Opacity="0.5"/>
                                             <Label Text="LOCKED"
-                                                   FontSize="7"
+                                                   FontSize="14"
                                                    FontFamily="Consolas"
                                                    HorizontalOptions="Center"
-                                                   TextColor="#88FF3300"/>
+                                                   TextColor="#c05b5b"/>
                                         </VerticalStackLayout>
                                     </Border>
 
@@ -462,45 +391,6 @@
                         </BindableLayout.ItemTemplate>
                     </FlexLayout>
                 </ScrollView>
-
-                <!-- ═══════════════════════════════
-                     UNLOCK BAR
-                     ═══════════════════════════════ -->
-                <Border Grid.Row="4"
-                        Margin="{OnIdiom Phone='8,0,8,8',
-                                         Default='12,0,12,12'}"
-                        Padding="{OnIdiom Phone='10,8', Default='12,10'}"
-                        BackgroundColor="#1AFF3300"
-                        Stroke="#44FF3300"
-                        StrokeThickness="1">
-                    <Border.StrokeShape>
-                        <RoundRectangle CornerRadius="{DynamicResource CornerMD}"/>
-                    </Border.StrokeShape>
-                    <Grid ColumnDefinitions="*,Auto">
-                        <Label Grid.Column="0" VerticalOptions="Center">
-                            <Label.FormattedText>
-                                <FormattedString>
-                                    <Span Text="🔒 "
-                                          TextColor="#FFFF3300"/>
-                                    <Span Text="{Binding UnlockedSlots}"
-                                          FontFamily="Consolas"
-                                          FontSize="11"
-                                          TextColor="{DynamicResource AccentBrush}"/>
-                                    <Span Text=" / 100 SLOTS UNLOCKED"
-                                          FontSize="10"
-                                          TextColor="{DynamicResource TextMutedBrush}"/>
-                                </FormattedString>
-                            </Label.FormattedText>
-                        </Label>
-                        <Button Grid.Column="1"
-                                Text="EXPAND +10"
-                                Style="{StaticResource GhostButton}"
-                                FontSize="{OnIdiom Phone=9, Default=10}"
-                                Padding="{OnIdiom Phone='8,5', Default='12,6'}"
-                                Command="{Binding UnlockSlotsCommand}"/>
-                    </Grid>
-                </Border>
-
             </Grid>
         </Border>
     </Grid>

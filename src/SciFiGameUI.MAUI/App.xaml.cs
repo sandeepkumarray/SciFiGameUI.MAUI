@@ -16,9 +16,9 @@ public partial class App : Application
 
 	protected override Window CreateWindow(IActivationState? activationState)
     {
-        var loginPage = _services.GetRequiredService<LoginPage>();
+        var splashPage = _services.GetRequiredService<SplashPage>();
 
-        var window = new Window(new NavigationPage( loginPage));
+        var window = new Window(new NavigationPage(splashPage));
 
         window.Created += async (_, _) =>
         {

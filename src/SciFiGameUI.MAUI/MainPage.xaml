@@ -2,7 +2,7 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="SciFiGameUI.MAUI.MainPage"
-             Shell.NavBarIsVisible="False"
+             Shell.NavBarIsVisible="False" NavigationPage.HasNavigationBar="False"
              Title="MainPage">
     <Border Background="{DynamicResource BgDeepColor}"
             Stroke="{DynamicResource BorderColor}"
@@ -16,9 +16,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="2"/>
                     <RowDefinition Height="*"/>
-                    <RowDefinition Height="50"/>
                 </Grid.RowDefinitions>
-
                 <!-- Accent top border -->
                 <Rectangle Grid.Row="0">
                     <Rectangle.Fill>
@@ -32,119 +30,60 @@
                 </Rectangle>
 
                 <!-- Page content frame -->
-                <Border x:Name="PageHost" Grid.Row="1" 
-                        StrokeThickness="0"
-                        Stroke="{DynamicResource BorderColor}"
-                               Background="Transparent">
-                </Border>
-
-                <!-- ==================== BOTTOM NAV BAR ==================== -->
-                <!-- ==================== BOTTOM NAV BAR ==================== -->
-                <Grid Grid.Row="2" IsVisible="False"
-      Padding="4,2"
-      HorizontalOptions="Center"
-      VerticalOptions="Center"
-      ColumnSpacing="0">
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <!-- Nav 1: Home/Main -->
-                    <Button Grid.Column="0"
+                <Grid Grid.Row="1" Background="Transparent">
+                    <Image Source="main_background.png" Aspect="AspectFill"/>
+                    <Border x:Name="PageHost" Grid.Row="1" 
+                            StrokeThickness="0"
+                            Stroke="{DynamicResource BorderColor}"
+                            Background="#6600BFFF">
+                    </Border>
+                    <Button x:Name="btnProfile" 
                             Style="{StaticResource GhostButton}"
-                            Text="&#xFF54;"
+                            Text="&#xFC46;"
                             FontFamily="GameIcons"
-                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Center"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"    
+                            HorizontalOptions="End" 
+                            VerticalOptions="Start"
                             MinimumWidthRequest="44"
-                            MinimumHeightRequest="44"
-                            Command="{Binding SaveCommand}"/>
-
-                    <!-- Nav 2: Battle/fight -->
-                    <Button Grid.Column="1"
-                            Style="{StaticResource GhostButton}"
-                            Text="&#xFE10;"
-                            FontFamily="GameIcons"
-                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Center"
-                            MinimumWidthRequest="44"
-                            MinimumHeightRequest="44"
-                            Command="{Binding SaveCommand}"/>
-
-                    <!-- Nav 3: Mail/messages -->
-                    <Button Grid.Column="2"
-                            Style="{StaticResource GhostButton}"
-                            Text="&#xF54D;"
-                            FontFamily="GameIcons"
-                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Center"
-                            MinimumWidthRequest="44"
-                            MinimumHeightRequest="44"
-                            Command="{Binding SaveCommand}"/>
-
-                    <!-- Nav 4: Skills -->
-                    <Button Grid.Column="3"
-                            Style="{StaticResource GhostButton}"
-                            Text="&#xF152;"
-                            FontFamily="GameIcons"
-                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Center"
-                            MinimumWidthRequest="44"
-                            MinimumHeightRequest="44"
-                            Clicked="DisplaySkillsPopup"/>
-                    
-                    <!-- Nav 4: Inventory -->
-                    <Button Grid.Column="3"
-                            Style="{StaticResource GhostButton}"
-                            Text="&#xF152;"
-                            FontFamily="GameIcons"
-                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Center"
-                            MinimumWidthRequest="44"
-                            MinimumHeightRequest="44"
-                            Clicked="DisplayInventoryView"/>
-
-                    <!-- Nav 5: Friends/social -->
-                    <Button Grid.Column="4"
-                            Style="{StaticResource GhostButton}"
-                            Text="&#xFE6A;"
-                            FontFamily="GameIcons"
-                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Center"
-                            MinimumWidthRequest="44"
-                            MinimumHeightRequest="44"
-                            Command="{Binding SaveCommand}"/>
-
-                    <!-- Nav 6: Settings -->
-                    <Button Grid.Column="5"
-                            Style="{StaticResource GhostButton}"
-                            Text="&#xFC2D;"
-                            FontFamily="GameIcons"
-                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
-                            HorizontalOptions="Fill"
-                            VerticalOptions="Center"
-                            MinimumWidthRequest="44"
-                            MinimumHeightRequest="44"
-                            Command="{Binding SaveCommand}"/>
+                            MinimumHeightRequest="44" 
+                            CornerRadius="50"
+                            Clicked="OnShowProfileMenuClicked">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#F2000914" Offset="0"/>
+                                <GradientStop Color="#F8001024" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
                 </Grid>
 
+                <!-- ==================== BOTTOM NAV BAR ==================== -->
                 <HorizontalStackLayout Grid.Row="2" 
-                            VerticalOptions="Center" HorizontalOptions="Center">
+                            VerticalOptions="End" HorizontalOptions="Center">
 
                     <!-- Home/Main -->
-                    <Button Grid.Column="0"
+                    <Button x:Name="btnMap" 
+                        Grid.Column="0"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xFEC1;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=30, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Clicked="ShowMapPage">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#280080FF" Offset="0"/>
+                                <GradientStop Color="#CC020710" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+
+                    <!-- Home/Main -->
+                    <Button x:Name="btnHome" 
+                        Grid.Column="0"
                             Style="{StaticResource GhostButton}"
                             Text="&#xFF54;"
                             FontFamily="GameIcons"
@@ -153,8 +92,34 @@
                             VerticalOptions="Center"
                             MinimumWidthRequest="44"
                             MinimumHeightRequest="44"
-                            Command="{Binding OpenPopupCommand}"
-                            CommandParameter="MarketView"/>
+                            Clicked="ShowHomePage">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#280080FF" Offset="0"/>
+                                <GradientStop Color="#CC020710" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+
+                    <!-- Market -->
+                    <Button x:Name="btnMarket" 
+                        Grid.Column="0"
+                            Style="{StaticResource GhostButton}"
+                            Text="&#xF307;"
+                            FontFamily="GameIcons"
+                            FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
+                            HorizontalOptions="Fill"
+                            VerticalOptions="Center"
+                            MinimumWidthRequest="44"
+                            MinimumHeightRequest="44"
+                            Clicked="ShowMarketPage">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#280080FF" Offset="0"/>
+                                <GradientStop Color="#CC020710" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
 
                     <!-- Battle/fight -->
                     <Button Grid.Column="1"
@@ -167,7 +132,14 @@
                             MinimumWidthRequest="44"
                             MinimumHeightRequest="44"
                             Command="{Binding OpenPopupCommand}"
-                            CommandParameter="PopupContentView"/>
+                            CommandParameter="PopupContentView">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#280080FF" Offset="0"/>
+                                <GradientStop Color="#CC020710" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
 
                     <!-- Mail/messages -->
                     <Button Grid.Column="2"
@@ -180,7 +152,14 @@
                             MinimumWidthRequest="44"
                             MinimumHeightRequest="44"
                             Command="{Binding OpenPopupCommand}"
-                            CommandParameter="PopupContentView"/>
+                            CommandParameter="PopupContentView">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#280080FF" Offset="0"/>
+                                <GradientStop Color="#CC020710" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
 
                     <!-- Skills -->
                     <Button Grid.Column="3"
@@ -193,7 +172,14 @@
                             MinimumWidthRequest="44"
                             MinimumHeightRequest="44"
                             Command="{Binding OpenPopupCommand}"
-                            CommandParameter="SkillsView"/>
+                            CommandParameter="SkillsView">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#280080FF" Offset="0"/>
+                                <GradientStop Color="#CC020710" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
 
                     <!-- Inventory -->
                     <Button Grid.Column="3"
@@ -206,20 +192,33 @@
                             MinimumWidthRequest="44"
                             MinimumHeightRequest="44"
                             Command="{Binding OpenPopupCommand}"
-                            CommandParameter="InventoryView"/>
+                            CommandParameter="InventoryView">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#280080FF" Offset="0"/>
+                                <GradientStop Color="#CC020710" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
 
                     <!-- Friends/social -->
                     <Button Grid.Column="4"
                             Style="{StaticResource GhostButton}"
-                            Text="&#xFE6A;"
+                            Text="&#xF32D;"
                             FontFamily="GameIcons"
                             FontSize="{OnIdiom Phone=24, Tablet=28, Default=30}"
                             HorizontalOptions="Fill"
                             VerticalOptions="Center"
                             MinimumWidthRequest="44"
                             MinimumHeightRequest="44"
-                            Command="{Binding OpenPopupCommand}"
-                            CommandParameter="PopupContentView"/>
+                            Clicked="ShowCharacterPage">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#280080FF" Offset="0"/>
+                                <GradientStop Color="#CC020710" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
 
                     <!-- Settings -->
                     <Button Grid.Column="5"
@@ -231,8 +230,14 @@
                             VerticalOptions="Center"
                             MinimumWidthRequest="44"
                             MinimumHeightRequest="44"
-                            Command="{Binding OpenPopupCommand}"
-                            CommandParameter="PopupContentView"/>
+                            Clicked="ShowSettingsPage">
+                        <Button.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#280080FF" Offset="0"/>
+                                <GradientStop Color="#CC020710" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
                 </HorizontalStackLayout>
             </Grid>
         </Border>

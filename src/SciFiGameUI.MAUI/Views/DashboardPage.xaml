@@ -11,8 +11,7 @@
         <ScrollView.Resources>
             <conv:GoldFormatConverter x:Key="GoldFmt"/>
         </ScrollView.Resources>
-        <Grid Margin="24" RowSpacing="0"
-            >
+        <Grid Margin="2" RowSpacing="0">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="Auto"/>

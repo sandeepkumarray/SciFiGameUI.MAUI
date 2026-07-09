@@ -84,4 +84,24 @@ public partial class SkillsViewModel : ViewModelBase
         OnPropertyChanged(nameof(AvailableSkillPoints));
         StatusMessage = $"{s.Name} UPGRADED TO LV.{s.Level}";
     }
+
+    [RelayCommand]
+    private void EquipSkill(SkillModel? skill)
+    {
+        if (skill is null) return;
+        skill.IsActive = !skill.IsActive;
+        StatusMessage = skill.IsActive
+            ? $"{skill.Name} EQUIPPED"
+            : $"{skill.Name} UNEQUIPPED";
+    }
+
+    [RelayCommand]
+    private void UnEquipSkill(SkillModel? skill)
+    {
+        if (skill is null) return;
+        skill.IsActive = !skill.IsActive;
+        StatusMessage = skill.IsActive
+            ? $"{skill.Name} EQUIPPED"
+            : $"{skill.Name} UNEQUIPPED";
+    }
 }

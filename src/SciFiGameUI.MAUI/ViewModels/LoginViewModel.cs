@@ -8,7 +8,7 @@ namespace SciFiGameUI.MAUI.ViewModels;
 public partial class LoginViewModel(IPlayerDataService pd, IServiceProvider services) : ViewModelBase
 {
     [ObservableProperty]
-    private string _username = "string.Empty";
+    private string _username = pd.GetCurrentPlayer().Username;
     [ObservableProperty]
     private string _password = "string.Empty";
     [ObservableProperty]
@@ -30,11 +30,11 @@ public partial class LoginViewModel(IPlayerDataService pd, IServiceProvider serv
         {
             IsLoading = false;
 
-            var shell = services.GetRequiredService<AppShell>();
+            //var shell = services.GetRequiredService<AppShell>();
 
-            var window = Application.Current?.Windows.FirstOrDefault();
-            if (window is not null)
-                window.Page = shell;
+            //var window = Application.Current?.Windows.FirstOrDefault();
+            //if (window is not null)
+            //    window.Page = shell;
 
             await Shell.Current.GoToAsync("//loaderpage");
 

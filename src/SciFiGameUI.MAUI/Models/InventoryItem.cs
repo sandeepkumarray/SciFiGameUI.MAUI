@@ -15,6 +15,7 @@ namespace SciFiGameUI.MAUI.Models
         public int Level { get; set; } = 1;
         public int MaxLevel { get; set; } = 10;
         public int Quantity { get; set; } = 1;
+        public int Value { get; set; } = 50;
         public long BasePrice { get; set; } = 100;
         public long SellPrice => (long)(BasePrice * 0.6);
         public bool IsEquipped { get; set; }

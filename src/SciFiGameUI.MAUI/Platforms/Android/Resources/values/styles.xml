@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+	<style name="Maui.SplashTheme" parent="Theme.SplashScreen">
+		<!-- Forces the native splash screen layout window to be invisible -->
+		<item name="android:windowIsTranslucent">true</item>
+		<item name="android:windowSplashScreenAnimationDuration">0</item>
+		<item name="android:windowBackground">@android:color/transparent</item>
+		<item name="windowSplashScreenBackground">@android:color/transparent</item>
+		<item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+	</style>
+</resources>

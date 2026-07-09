@@ -102,6 +102,39 @@
     <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
         <Setter Property="BackgroundColor" Value="#55FF3355"/>
         <Setter Property="BorderColor"     Value="{DynamicResource DangerColor}"/>
+
+        <Setter Property="VisualStateManager.VisualStateGroups">
+            <Setter.Value>
+                <VisualStateGroupList>
+                    <VisualStateGroup x:Name="CommonStates">
+
+                        <VisualState x:Name="Normal"/>
+
+                        <VisualState x:Name="PointerOver">
+                            <!-- Animated in code-behind via PointerEntered/PointerExited -->
+                            <!-- Fallback static state for platforms without pointer events -->
+                            <VisualState.Setters>
+                                <Setter Property="BackgroundColor" Value="#55FF3355"/>
+                            </VisualState.Setters>
+                        </VisualState>
+
+                        <VisualState x:Name="Pressed">
+                            <VisualState.Setters>
+                                <Setter Property="Scale" Value="0.97"/>
+                                <Setter Property="BackgroundColor" Value="#55FF3355"/>
+                            </VisualState.Setters>
+                        </VisualState>
+
+                        <VisualState x:Name="Disabled">
+                            <VisualState.Setters>
+                                <Setter Property="Opacity" Value="0.4"/>
+                            </VisualState.Setters>
+                        </VisualState>
+
+                    </VisualStateGroup>
+                </VisualStateGroupList>
+            </Setter.Value>
+        </Setter>
     </Style>
 
     <!-- ── ICON BUTTON ── -->
@@ -351,7 +384,7 @@
         <Setter Property="Color"            Value="{DynamicResource BorderColor}"/>
         <Setter Property="HeightRequest"    Value="1"/>
         <Setter Property="Margin"           Value="0,8"/>
-        <Setter Property="HorizontalOptions" Value="FillAndExpand"/>
+        <Setter Property="HorizontalOptions" Value="Fill"/>
     </Style>
 
 </ResourceDictionary>

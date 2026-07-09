@@ -7,10 +7,12 @@
              xmlns:controls="clr-namespace:SciFiGameUI.MAUI.Controls"
              xmlns:behaviors="clr-namespace:SciFiGameUI.MAUI.Behaviors"
            xmlns:models="clr-namespace:SciFiGameUI.MAUI.Models"
+    HorizontalOptions="Fill"
+    VerticalOptions="Fill"
            Background="{DynamicResource BgSurfaceColor}">
     <Border Background="{DynamicResource BgSurfaceColor}" 
             Stroke="{DynamicResource BorderColor}"
-            StrokeThickness="1">
+            StrokeThickness="0">
         <Grid Margin="0" RowSpacing="0" ColumnSpacing="0">
             <Grid.Resources>
                 <conv:TierToBrushConverter x:Key="TierBrush"/>
@@ -21,22 +23,23 @@
             </Grid.ColumnDefinitions>
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
-
-            <Button Grid.Row="0"
-                Style="{StaticResource DangerButton}"
-                FontSize="8" HeightRequest="15" WidthRequest="15"
-                Margin="0,0,10,0"
-                HorizontalOptions="End"
-                VerticalOptions="Center"
-                Clicked="Close_Clicked"/>
 
             <Border x:Name="PageHost" Grid.Row="1" 
          StrokeThickness="0"
          Stroke="{DynamicResource BorderColor}"
                 Background="Transparent">
             </Border>
+
+            <Button Grid.Row="0" Text="✕"
+                    FontSize="20"
+                Style="{StaticResource IconButton}" TextColor="DarkRed"
+                HeightRequest="15" WidthRequest="15"
+                Margin="0,0,0,0"
+                HorizontalOptions="End"
+                VerticalOptions="Start"
+                Clicked="Close_Clicked"/>
+
         </Grid>
     </Border>
 </toolkit:Popup>

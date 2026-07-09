@@ -13,7 +13,7 @@ public partial class InventoryView : ContentView
     {
         InitializeComponent();
         BindingContext = vm;
-        _entryBorderMap[SearchEntry] = SearchBorder;
+        //_entryBorderMap[SearchEntry] = SearchBorder;
 
         // ── Fix 1: use Opened event instead of OnAppearing ──
         //this.Opened += InventoryView_Opened;

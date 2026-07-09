@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SciFiGameUI.MAUI.Views.CharacterPage"
+             xmlns:models="clr-namespace:SciFiGameUI.MAUI.Models"
+             xmlns:vm="clr-namespace:SciFiGameUI.MAUI.ViewModels"
+             xmlns:conv="clr-namespace:SciFiGameUI.MAUI.Converters">
+    <Grid RowDefinitions="Auto,*,Auto,Auto">
+        <Grid.Resources>
+            <conv:InvertBoolConverter x:Key="InvertBoolConverter"/>
+        </Grid.Resources>
+        <!-- ── Header ── -->
+        <Grid Grid.Row="0"
+              Padding="16,14,16,10"
+              ColumnDefinitions="Auto,*,Auto">
+
+            <Border WidthRequest="44" HeightRequest="44"
+                    BackgroundColor="Transparent"
+                    Stroke="#66BFEFFF" StrokeThickness="1.5">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="22"/>
+                </Border.StrokeShape>
+                <Label Text="◂"
+                       FontSize="20"
+                       TextColor="#BFEFFF"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoBackCommand}"/>
+                </Border.GestureRecognizers>
+            </Border>
+
+            <Label Grid.Column="1"
+                   Text="EQUIPMENT"
+                   FontSize="22"
+                   TextColor="White"
+                   CharacterSpacing="2"
+                   HorizontalOptions="Center"
+                   VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- ── Tabs ── -->
+        <HorizontalStackLayout Grid.Row="0"
+                               HorizontalOptions="Center"
+                               VerticalOptions="End"
+                               Spacing="18"
+                               Margin="0,0,0,4">
+            <!-- Only shown to illustrate placement; move into Row 0 sub-grid if needed -->
+        </HorizontalStackLayout>
+
+        <!-- ── Body: Slots + Character ── -->
+        <Grid Grid.Row="1"
+              Padding="14,4,14,4"
+              ColumnDefinitions="110,*,110">
+
+            <!-- Left slots -->
+            <VerticalStackLayout Grid.Column="0" Spacing="14">
+                <ContentView BindableLayout.ItemsSource="{Binding LeftSlots}"
+                             IsVisible="False"/>
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding LeftSlots}"
+                                     Spacing="14">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:EquipmentSlot">
+                            <VerticalStackLayout Spacing="6">
+                                <Border WidthRequest="96" HeightRequest="96"
+                                        Stroke="#3A5A72" StrokeThickness="1"
+                                        BackgroundColor="#0F1F2E">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="10"/>
+                                    </Border.StrokeShape>
+                                    <Grid>
+                                        <Image Source="{Binding IconSource}"
+                                               Aspect="AspectFit"
+                                               Margin="10"
+                                               Opacity="{Binding IsEquipped, Converter={StaticResource BoolToOpacityConverter}}"/>
+                                        <Label Text="+"
+                                               IsVisible="{Binding IsEquipped, Converter={StaticResource InvertBoolConverter}}"
+                                               FontSize="26"
+                                               TextColor="#3A5A72"
+                                               HorizontalOptions="Center"
+                                               VerticalOptions="Center"/>
+                                    </Grid>
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CharacterViewModel}}, Path=OpenSlotCommand}"
+                                            CommandParameter="{Binding .}"/>
+                                    </Border.GestureRecognizers>
+                                </Border>
+                                <Label Text="{Binding SlotName}"
+                                       TextColor="#BFEFFF"
+                                       FontSize="14"
+                                       HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Center character render (layered) -->
+            <Grid Grid.Column="1" Margin="6,0">
+                <Image Source="forest_bg.jpg" Aspect="AspectFill"/>
+
+                <!-- Base body -->
+                <Image Source="{Binding Character.BaseBodyImage}" Aspect="AspectFit" Margin="0,10,0,60"/>
+
+                <!-- Layered equipped overlays, in draw order -->
+                <Image Source="{Binding Character.LegsImage}"  Aspect="AspectFit" Margin="0,10,0,60"
+                       IsVisible="{Binding Character.HasLegs}"/>
+                <Image Source="{Binding Character.ChestImage}" Aspect="AspectFit" Margin="0,10,0,60"
+                       IsVisible="{Binding Character.HasChest}"/>
+                <Image Source="{Binding Character.HeadImage}"  Aspect="AspectFit" Margin="0,10,0,60"
+                       IsVisible="{Binding Character.HasHead}"/>
+                <Image Source="{Binding Character.WandImage}"  Aspect="AspectFit" Margin="0,10,0,60"
+                       IsVisible="{Binding Character.HasWand}"/>
+                <Image Source="{Binding Character.AmuletImage}" Aspect="AspectFit" Margin="0,10,0,60"
+                       IsVisible="{Binding Character.HasAmulet}"/>
+                <Image Source="{Binding Character.RingGlowImage}" Aspect="AspectFit" Margin="0,10,0,60"
+                       IsVisible="{Binding Character.HasAnyRing}"
+                       Opacity="0.85"/>
+            </Grid>
+
+            <!-- Right slots -->
+            <VerticalStackLayout Grid.Column="2" Spacing="14"
+                                 BindableLayout.ItemsSource="{Binding RightSlots}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:EquipmentSlot">
+                        <VerticalStackLayout Spacing="6">
+                            <Border WidthRequest="96" HeightRequest="96"
+                                    Stroke="#3A5A72" StrokeThickness="1"
+                                    BackgroundColor="#0F1F2E">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="10"/>
+                                </Border.StrokeShape>
+                                <Grid>
+                                    <Image Source="{Binding IconSource}"
+                                           Aspect="AspectFit"
+                                           Margin="10"
+                                           Opacity="{Binding IsEquipped, Converter={StaticResource BoolToOpacityConverter}}"/>
+                                    <Label Text="+"
+                                           IsVisible="{Binding IsEquipped, Converter={StaticResource InvertBoolConverter}}"
+                                           FontSize="26"
+                                           TextColor="#3A5A72"
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CharacterViewModel}}, Path=OpenSlotCommand}"
+                                        CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+                            </Border>
+                            <Label Text="{Binding SlotName}"
+                                   TextColor="#BFEFFF"
+                                   FontSize="14"
+                                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- ── Stats bar ── -->
+        <Border Grid.Row="2"
+                Margin="24,0,24,10"
+                Padding="14,10"
+                Stroke="#66BFEFFF" StrokeThickness="1"
+                BackgroundColor="#0F1F2E">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8"/>
+            </Border.StrokeShape>
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <Label Text="▲" TextColor="#BFEFFF" FontSize="14" VerticalOptions="Center"/>
+                <Label Grid.Column="1" Text="Stats" TextColor="#BFEFFF" FontSize="18"
+                       HorizontalOptions="Center" VerticalOptions="Center"/>
+                <Label Grid.Column="2" Text="▲" TextColor="#BFEFFF" FontSize="14" VerticalOptions="Center"/>
+            </Grid>
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding ToggleStatsCommand}"/>
+            </Border.GestureRecognizers>
+        </Border>
+
+        <!-- ── Item info + currency footer ── -->
+        <Grid Grid.Row="3"
+              BackgroundColor="#050B12"
+              Padding="16,14"
+              RowDefinitions="Auto,Auto"
+              RowSpacing="10">
+
+            <Grid ColumnDefinitions="70,*">
+                <Border WidthRequest="60" HeightRequest="60"
+                        Stroke="#3A5A72" StrokeThickness="1"
+                        BackgroundColor="#0F1F2E">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10"/>
+                    </Border.StrokeShape>
+                    <Image Source="{Binding FeaturedItem.IconSource}" Aspect="AspectFit" Margin="8"/>
+                </Border>
+
+                <VerticalStackLayout Grid.Column="1" Margin="12,0,0,0" Spacing="4">
+                    <Label Text="{Binding FeaturedItem.Name}"
+                           TextColor="#E8B84B"
+                           FontAttributes="Bold"
+                           FontSize="16"/>
+                    <Label Text="{Binding FeaturedItem.Description}"
+                           TextColor="#C7D6DE"
+                           FontSize="13"
+                           LineBreakMode="WordWrap"
+                           MaxLines="3"/>
+                </VerticalStackLayout>
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,*">
+                <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Label Text="{Binding GemCount, StringFormat='{0:N0}'}"
+                           TextColor="White" FontSize="18"/>
+                    <Label Text="💎" FontSize="18"/>
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout Grid.Column="1" Spacing="8" HorizontalOptions="Center">
+                    <Label Text="{Binding GoldCount, StringFormat='{0:N0}'}"
+                           TextColor="White" FontSize="18"/>
+                    <Label Text="🪙" FontSize="18"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentView>

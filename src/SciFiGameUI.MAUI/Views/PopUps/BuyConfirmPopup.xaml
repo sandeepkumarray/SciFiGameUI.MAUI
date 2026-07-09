@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SciFiGameUI.MAUI.Views.PopUps.BuyConfirmPopup"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+            BackgroundColor="Transparent"
+            CanBeDismissedByTappingOutsideOfPopup="True">
+    <Grid BackgroundColor="#99000000">
+        <Border Padding="18"
+                Margin="16"
+                MaximumWidthRequest="420"
+                Stroke="{DynamicResource BorderBrush}"
+                StrokeThickness="1"
+                BackgroundColor="{DynamicResource BgCardBrush}"
+                HorizontalOptions="Center"
+                VerticalOptions="Center">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="16"/>
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="14">
+                <Label Text="CONFIRM PURCHASE"
+                       Style="{StaticResource SectionLabel}"
+                       FontSize="16"/>
+
+                <Label x:Name="ItemNameLabel"
+                       Style="{StaticResource CardLabel}"
+                       FontSize="14"/>
+
+                <Label x:Name="ItemDescLabel"
+                       Style="{StaticResource CaptionLabel}"
+                       FontSize="11"/>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="PRICE"
+                           Style="{StaticResource CaptionLabel}"
+                           FontSize="10"/>
+                    <Label x:Name="PriceLabel"
+                           Grid.Column="1"
+                           Style="{StaticResource GoldLabel}"
+                           FontSize="14"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,10,*">
+                    <Button Text="CANCEL"
+                            Grid.Column="0"
+                            Clicked="Cancel_Clicked"/>
+                    <Button Text="BUY NOW"
+                            Grid.Column="2"
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="Confirm_Clicked"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+    </Grid>
+</toolkit:Popup>

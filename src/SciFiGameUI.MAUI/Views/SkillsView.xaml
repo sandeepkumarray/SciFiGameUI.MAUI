@@ -11,7 +11,7 @@
 
     <Border Background="{DynamicResource BgSurfaceColor}" 
             Stroke="{DynamicResource BorderColor}"
-StrokeThickness="1">
+            StrokeThickness="0">
         <Grid Margin="0" RowSpacing="0" ColumnSpacing="0">
             <Grid.Resources>
                 <conv:TierToBrushConverter x:Key="TierBrush"/>
@@ -45,13 +45,13 @@ StrokeThickness="1">
                     </Label.Shadow>
                 </Label>
 
-                <BoxView WidthRequest="40" HeightRequest="1"
+                <!--<BoxView WidthRequest="40" HeightRequest="1"
                      Color="{DynamicResource AccentColor}"
                      VerticalOptions="Center"
-                     Margin="16,0"/>
+                     Margin="16,0"/>-->
 
                 <Label Margin="20,0,0,0"
-                   VerticalOptions="Center"
+                   VerticalOptions="Center" HorizontalOptions="End"
                    Style="{StaticResource CaptionLabel}">
                     <Label.FormattedText>
                         <FormattedString>
@@ -68,7 +68,7 @@ StrokeThickness="1">
             </HorizontalStackLayout>
 
             <!-- ── Category filter ── -->
-            <ScrollView Grid.Row="1" Grid.Column="0"
+            <!--<ScrollView Grid.Row="1" Grid.Column="0"
                     Orientation="Horizontal"
                     HorizontalScrollBarVisibility="Never"
                     Margin="0,0,0,14">
@@ -85,10 +85,10 @@ StrokeThickness="1">
                         </DataTemplate>
                     </BindableLayout.ItemTemplate>
                 </HorizontalStackLayout>
-            </ScrollView>
+            </ScrollView>-->
 
             <!-- ── Skills grid ── -->
-            <ScrollView Grid.Row="2" Grid.Column="0" Margin="10"
+            <ScrollView Grid.Row="2" Grid.Column="0" Margin="5"
                     VerticalScrollBarVisibility="Never">
                 <FlexLayout x:Name="SkillsFlexLayout"
                         Wrap="Wrap"
@@ -100,10 +100,10 @@ StrokeThickness="1">
                         <DataTemplate x:DataType="models:SkillModel">
                             <Border Margin="5"
                                 WidthRequest="140"
-                                Padding="12,14"
+                                Padding="5"
                                 BackgroundColor="{DynamicResource BgCardColor}"
                                 Stroke="{Binding Tier, Converter={StaticResource TierBrush}}"
-                                StrokeThickness="1">
+                                StrokeThickness="5">
                                 <Border.StrokeShape>
                                     <RoundRectangle CornerRadius="{DynamicResource CornerMD}"/>
                                 </Border.StrokeShape>
@@ -129,22 +129,22 @@ StrokeThickness="1">
                                         <!-- Name -->
                                         <Label Text="{Binding Name, Mode=OneWay}"
                                            Style="{StaticResource CardLabel}"
-                                           FontSize="11"
+                                           FontSize="14"
                                            LineBreakMode="WordWrap"
                                            HorizontalTextAlignment="Center"
                                            Margin="0,6,0,2"/>
 
                                         <!-- Tier -->
-                                        <Label Text="{Binding Tier, Mode=OneWay}"
+                                        <!--<Label Text="{Binding Tier, Mode=OneWay}"
                                            FontSize="9"
                                            TextColor="{Binding Tier, Converter={StaticResource TierBrush}}"
                                            FontFamily="Consolas"
-                                           HorizontalTextAlignment="Center"/>
+                                           HorizontalTextAlignment="Center"/>-->
 
                                         <!-- Level -->
                                         <Label HorizontalOptions="Center"
                                            Style="{StaticResource CaptionLabel}"
-                                           FontSize="10"
+                                           FontSize="14"
                                            Margin="0,4,0,0">
                                             <Label.FormattedText>
                                                 <FormattedString>
@@ -156,23 +156,6 @@ StrokeThickness="1">
                                             </Label.FormattedText>
                                         </Label>
 
-                                        <!-- Active dot + category (unlocked only) -->
-                                        <HorizontalStackLayout HorizontalOptions="Center"
-                                                           Margin="0,4,0,0"
-                                                           Spacing="4"
-                                                           IsVisible="{Binding IsUnlocked}">
-                                            <!-- Green active dot -->
-                                            <BoxView WidthRequest="6"
-                                                 HeightRequest="6"
-                                                 CornerRadius="3"
-                                                 Color="{DynamicResource SuccessColor}"
-                                                 VerticalOptions="Center"
-                                                 IsVisible="{Binding IsActive}"/>
-                                            <Label Text="{Binding Category, Mode=OneWay}"
-                                               Style="{StaticResource CaptionLabel}"
-                                               FontSize="9"
-                                               VerticalOptions="Center"/>
-                                        </HorizontalStackLayout>
                                     </VerticalStackLayout>
 
                                     <!-- ── Locked dim overlay ── -->
@@ -189,6 +172,13 @@ StrokeThickness="1">
                                            Opacity="0.6"/>
                                     </Border>
 
+                                    <BoxView WidthRequest="10"
+                                             HeightRequest="10"
+                                             CornerRadius="3"
+                                             HorizontalOptions="End"
+                                             VerticalOptions="Start"
+                                             Color="{DynamicResource SuccessColor}"
+                                             IsVisible="{Binding IsActive}"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>

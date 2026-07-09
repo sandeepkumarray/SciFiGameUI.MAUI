@@ -34,9 +34,9 @@ namespace SciFiGameUI.MAUI.Services
             [
                 new(){ Name="Neural Hack",      Category=SkillCategory.Tech,    Tier=SkillTier.Elite,    Level=4,MaxLevel=5,IsUnlocked=true, IsActive=true, IconGlyph="\uFB06",Description="Breach enemy neural implants."},
             new(){ Name="Stealth Protocol", Category=SkillCategory.Passive,  Tier=SkillTier.Advanced, Level=3,MaxLevel=5,IsUnlocked=true, IsActive=true, IconGlyph="\uFC26",Description="Reduce detection radius."},
-            new(){ Name="Plasma Slash",     Category=SkillCategory.Combat,   Tier=SkillTier.Advanced, Level=3,MaxLevel=5,IsUnlocked=true, IsActive=true, IconGlyph="\uF40C;",Description="AoE plasma melee strike."},
+            new(){ Name="Plasma Slash",     Category=SkillCategory.Combat,   Tier=SkillTier.Advanced, Level=3,MaxLevel=5,IsUnlocked=true, IsActive=true, IconGlyph="\uF40C",Description="AoE plasma melee strike."},
             new(){ Name="Nano Regen",       Category=SkillCategory.Support,  Tier=SkillTier.Advanced, Level=2,MaxLevel=5,IsUnlocked=true, IsActive=false,IconGlyph="\uFCA5",Description="Deploy health nano-bots."},
-            new(){ Name="Overclock",        Category=SkillCategory.Tech,     Tier=SkillTier.Elite,    Level=2,MaxLevel=5,IsUnlocked=true, IsActive=true, IconGlyph="\uFFF5",Description="Boost all stats temporarily."},
+            new(){ Name="Overclock",        Category=SkillCategory.Tech,     Tier=SkillTier.Elite,    Level=2,MaxLevel=5,IsUnlocked=true, IsActive=true, IconGlyph="\uF37D",Description="Boost all stats temporarily."},
             new(){ Name="Ghost Step",       Category=SkillCategory.Combat,   Tier=SkillTier.Legendary,Level=1,MaxLevel=3,IsUnlocked=true, IsActive=false,IconGlyph="\uF68A",Description="Blink behind target."},
             new(){ Name="EMP Burst",        Category=SkillCategory.Tech,     Tier=SkillTier.Basic,    Level=5,MaxLevel=5,IsUnlocked=true, IsActive=true, IconGlyph="\uFCBB",Description="Disable all electronics in range."},
             new(){ Name="Quantum Shield",   Category=SkillCategory.Support,  Tier=SkillTier.Elite,    Level=0,MaxLevel=5,IsUnlocked=false,IsActive=false,IconGlyph="\uFC57",Description="Quantum deflection barrier."},

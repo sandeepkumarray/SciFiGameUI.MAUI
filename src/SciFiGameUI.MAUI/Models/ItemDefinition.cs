@@ -8,7 +8,7 @@ public sealed class ItemDefinition
     public string Name { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
     public ItemType Type { get; set; }
-    public EquipmentSlot Slot { get; set; }
+    public EquipmentSlotType Slot { get; set; }
     public ItemRarity Rarity { get; set; }
     public string IconGlyph { get; set; } = "◈";
     public int MinLevel { get; set; } = 1;

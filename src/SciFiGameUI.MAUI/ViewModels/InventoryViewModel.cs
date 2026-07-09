@@ -8,7 +8,7 @@ namespace SciFiGameUI.MAUI.ViewModels;
 public partial class InventoryViewModel : ViewModelBase
 {
     // ── Constants ─────────────────────────────────────────────────────
-    public const int TotalSlots = 100;   // full grid always 100
+    public const int TotalSlots = 20;   // full grid always 100
     public const int DefaultSlots = 10;    // default unlocked slots
 
     // ── State ─────────────────────────────────────────────────────────
@@ -21,6 +21,8 @@ public partial class InventoryViewModel : ViewModelBase
     [ObservableProperty] private string _statusMessage = string.Empty;
     [ObservableProperty] private int _unlockedSlots = DefaultSlots;
     [ObservableProperty] private int _usedSlots;
+    [ObservableProperty] private int _totalValue;
+
     public long PlayerGold => _pd.GetCurrentPlayer().Gold;
 
     [ObservableProperty]
@@ -96,7 +98,7 @@ public partial class InventoryViewModel : ViewModelBase
 
         Slots = newSlots;
         UsedSlots = items.Count;
-        //TotalValue = items.Sum(it => it.Value * it.Quantity);
+        TotalValue = items.Sum(it => it.Value * it.Quantity);
         OnPropertyChanged(nameof(CapacityProgress));
     }
 
@@ -115,7 +117,7 @@ public partial class InventoryViewModel : ViewModelBase
         SelectedItem = null;
         SelectedSlot = null;
         UsedSlots = Slots.Count(s => s.IsFilled);
-        //TotalValue = Slots.Where(s => s.IsFilled).Sum(s => s.Item!.Value * s.Item.Quantity);
+        TotalValue = Slots.Where(s => s.IsFilled).Sum(s => s.Item!.Value * s.Item.Quantity);
         StatusMessage = $"{item.Name} DROPPED";
         OnPropertyChanged(nameof(CapacityProgress));
     }

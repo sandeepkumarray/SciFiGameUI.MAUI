@@ -9,4 +9,9 @@ public partial class DashboardPage : ContentView
 		InitializeComponent();
 		BindingContext = vm;
 	}
+
+    private void ShowHomePage(object sender, EventArgs e)
+    {
+
+    }
 }
