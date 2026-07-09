@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SciFiGameUI.MAUI.Views.MarketPage"
+                xmlns:vm="clr-namespace:SciFiGameUI.MAUI.ViewModels"
+                xmlns:models="clr-namespace:SciFiGameUI.MAUI.Models"             
+             x:DataType="vm:MarketViewModel"
+             BackgroundColor="{DynamicResource BgColor}"
+             >
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Header -->
+        <Grid Grid.Row="0"
+              Padding="16,14,16,10"
+              ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="MARKET"
+                       Style="{StaticResource SectionLabel}"
+                       FontSize="24" />
+                <Label Text="{Binding StatusMessage}"
+                       Style="{StaticResource AccentLabel}"
+                       FontSize="10" />
+            </VerticalStackLayout>
+
+            <Border Grid.Column="1"
+                    Padding="12,8"
+                    Stroke="{DynamicResource BorderColor}"
+                    StrokeThickness="1"
+                    BackgroundColor="{DynamicResource BgCardColor}">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="12" />
+                </Border.StrokeShape>
+                <HorizontalStackLayout Spacing="6">
+                    <Label Text="¤"
+                           TextColor="{DynamicResource GoldColor}"
+                           FontSize="14" />
+                    <Label Text="{Binding Credits, StringFormat='{}{0:N0}'}"
+                           Style="{StaticResource GoldLabel}"
+                           FontSize="14" />
+                </HorizontalStackLayout>
+            </Border>
+        </Grid>
+
+        <!-- Controls -->
+        <VerticalStackLayout Grid.Row="1" Spacing="10" Padding="16,0,16,10" IsVisible="Collapse">
+
+            <Border Style="{StaticResource SciFiEntryBorder}">
+                <Grid ColumnDefinitions="Auto,*" Padding="10,0">
+                    <Label Text="⌕"
+                           VerticalOptions="Center"
+                           TextColor="{DynamicResource TextMutedColor}"
+                           Margin="0,0,8,0"/>
+                    <Entry Grid.Column="1"
+                           Text="{Binding SearchText}"
+                           Placeholder="Search bundles, skills, weapons..."
+                           Style="{StaticResource SciFiTextBox}" />
+                </Grid>
+            </Border>
+
+            <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                <HorizontalStackLayout Spacing="8"
+                                       BindableLayout.ItemsSource="{Binding Categories}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="models:MarketCategory">
+                            <Button Text="{Binding Name}"
+                                    Padding="14,8"
+                                    FontSize="11"
+                                    CornerRadius="16"
+                                    BackgroundColor="{Binding BackgroundColor}"
+                                    TextColor="{Binding TextColor}"
+                                    BorderColor="{DynamicResource BorderColor}"
+                                    BorderWidth="1"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MarketViewModel}}, Path=SelectCategoryCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <HorizontalStackLayout Spacing="8">
+                <Button Text="DISCOUNTS"
+                        FontSize="10"
+                        Padding="12,7"
+                        Command="{Binding ToggleDiscountOnlyCommand}" />
+                <Button Text="FEATURED"
+                        FontSize="10"
+                        Padding="12,7"
+                        Command="{Binding ToggleFeaturedOnlyCommand}" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+        <!-- Body -->
+        <ScrollView Grid.Row="2">
+            <VerticalStackLayout Padding="16,0,16,20" Spacing="18">
+
+                <!-- Bundles -->
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="FEATURED BUNDLES"
+                               Style="{StaticResource SectionLabel}"
+                               FontSize="16" />
+                    </Grid>
+
+                    <CollectionView ItemsSource="{Binding FeaturedBundles}"
+                                    HeightRequest="200"
+                                    SelectionMode="None">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Horizontal"                                              
+                                              HorizontalItemSpacing="10"
+                                              VerticalItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:MarketBundle">
+                                <Border WidthRequest="{OnIdiom Phone=280, Tablet=340, Desktop=360}"
+                                        
+                                        Padding="10"
+                                        Stroke="{DynamicResource BorderColor}"
+                                        StrokeThickness="1">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="14" />
+                                    </Border.StrokeShape>
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#F2000914" Offset="0"/>
+                                            <GradientStop Color="#F8001024" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+
+                                    <VerticalStackLayout Spacing="8">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding Name}"
+                                                   Style="{StaticResource CardLabel}"
+                                                   FontSize="14" />
+                                            <Border Grid.Column="1"
+                                                    Padding="6,2"
+                                                    BackgroundColor="#2200BFFF"
+                                                    Stroke="{DynamicResource AccentColor}"
+                                                    StrokeThickness="1">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="8"/>
+                                                </Border.StrokeShape>
+                                                <Label Text="{Binding Tag}"
+                                                       FontSize="9"
+                                                       TextColor="{DynamicResource AccentColor}" />
+                                            </Border>
+                                        </Grid>
+
+                                        <Label Text="{Binding Description}" IsVisible="False"
+                                               Style="{StaticResource CaptionLabel}"
+                                               FontSize="10"
+                                               LineBreakMode="WordWrap"
+                                               MaxLines="3" />
+
+                                        <Label Text="{Binding RemainingText}"
+                                               Style="{StaticResource AccentLabel}"
+                                               FontSize="10" />
+                                        <VerticalStackLayout>
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                
+                                            <CollectionView Grid.Column="0" ItemsSource="{Binding Rewards}">
+                                                <CollectionView.ItemTemplate>
+                                                    <DataTemplate x:DataType="x:String">
+                                                        <!-- Set type to String -->
+                                                        <Grid Padding="0">
+                                                            <!-- Use "." to bind directly to the string value itself -->
+                                                            <Label Text="{Binding .}"
+                                                               Style="{StaticResource CaptionLabel}"
+                                                               FontSize="12" VerticalOptions="Center" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </CollectionView.ItemTemplate>
+                                            </CollectionView>
+
+                                                <Button Grid.Column="1"  Text="BUY BUNDLE"
+                                                    HeightRequest="40"
+                                                    HorizontalOptions="End"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MarketViewModel}}, Path=BuyBundleCommand}"
+                                                CommandParameter="{Binding .}"
+                                                Style="{StaticResource PrimaryButton}" />
+
+                                            </Grid>
+                                        </VerticalStackLayout>
+                                        <!--<VerticalStackLayout Spacing="4"
+                                                             BindableLayout.ItemsSource="{Binding Rewards}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Label Text="{Binding .}"
+                                                           Style="{StaticResource CaptionLabel}"
+                                                           FontSize="10" />
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </VerticalStackLayout>-->
+
+                                        <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
+                                            <VerticalStackLayout Spacing="1">
+                                                <Label Text="{Binding PriceText}"
+                                                       Style="{StaticResource GoldLabel}"
+                                                       FontSize="10" />
+                                                <Label Text="{Binding OriginalPriceText}"
+                                                       TextDecorations="Strikethrough"
+                                                       Style="{StaticResource CaptionLabel}"
+                                                       FontSize="10" />
+                                            </VerticalStackLayout>
+
+                                            <Border Grid.Column="1"
+                                                    Padding="6,2"
+                                                    BackgroundColor="#22FF3300"
+                                                    Stroke="#55FF3300"
+                                                    StrokeThickness="1"
+                                                    Margin="0,0,8,0">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="8"/>
+                                                </Border.StrokeShape>
+                                                <Label Text="{Binding DiscountPercent, StringFormat='-{0}%'}"
+                                                       FontSize="10"
+                                                       TextColor="#FF8C8C"/>
+                                            </Border>
+                                        </Grid>
+
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Items -->
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding SelectedCategoryTitle}"
+                               Style="{StaticResource SectionLabel}"
+                               FontSize="16" />
+                    </Grid>
+
+                    <CollectionView ItemsSource="{Binding VisibleItems}"
+                                    SelectionMode="None">
+                        <CollectionView.ItemsLayout>
+                            <GridItemsLayout Orientation="Vertical"
+                                             Span="{OnIdiom Phone=1, Tablet=2, Desktop=3}"
+                                             HorizontalItemSpacing="10"
+                                             VerticalItemSpacing="10"/>
+                        </CollectionView.ItemsLayout>
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:MarketItem">
+                                <Border Padding="12"
+                                        Stroke="{DynamicResource BorderColor}"
+                                        StrokeThickness="1"
+                                        BackgroundColor="{DynamicResource BgCardColor}">
+                                    <Border.StrokeShape>
+                                        <RoundRectangle CornerRadius="12" />
+                                    </Border.StrokeShape>
+
+                                    <VerticalStackLayout Spacing="8">
+                                        <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                                            <Border WidthRequest="42"
+                                                    HeightRequest="42"
+                                                    Stroke="{DynamicResource BorderColor}"
+                                                    StrokeThickness="1">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="10"/>
+                                                </Border.StrokeShape>
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                        <GradientStop Color="#F2000914" Offset="0"/>
+                                                        <GradientStop Color="#F8001024" Offset="1"/>
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                                <Label Text="{Binding IconGlyph}"
+                                                       HorizontalOptions="Center"
+                                                       VerticalOptions="Center"
+                                                       TextColor="{DynamicResource AccentColor}"
+                                                       FontSize="20"/>
+                                            </Border>
+
+                                            <VerticalStackLayout Grid.Column="1"
+                                                                 Margin="10,0,0,0"
+                                                                 Spacing="2">
+                                                <Label Text="{Binding Name}"
+                                                       Style="{StaticResource CardLabel}"
+                                                       FontSize="13"/>
+                                                <Label Text="{Binding TypeLabel}"
+                                                       Style="{StaticResource CaptionLabel}"
+                                                       FontSize="9"/>
+                                            </VerticalStackLayout>
+
+                                            <Grid Grid.Column="2" HeightRequest="20"
+                                                  ColumnDefinitions="*,*">
+                                                <Border Grid.Column="0"
+                                                    Padding="6,2"
+                                                    BackgroundColor="{Binding RarityBackground}"
+                                                    Stroke="{Binding RarityStroke}"
+                                                    StrokeThickness="1">
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="8"/>
+                                                    </Border.StrokeShape>
+                                                    <Label Text="{Binding Rarity}"
+                                                       FontSize="9"
+                                                       TextColor="{Binding RarityTextColor}"/>
+                                                </Border>
+
+                                                <Border Grid.Column="1"
+                                                    IsVisible="{Binding IsNew}"
+                                                    Padding="6,2"
+                                                    Margin="6,0,0,0"
+                                                    BackgroundColor="#2200FF88"
+                                                    Stroke="#5500FF88"
+                                                    StrokeThickness="1">
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="8"/>
+                                                    </Border.StrokeShape>
+                                                    <Label Text="NEW"
+                                                       FontSize="9"
+                                                       TextColor="#85FFD1"/>
+                                                </Border>
+                                            </Grid>
+
+                                        </Grid>
+
+                                        <Label Text="{Binding Description}"
+                                               Style="{StaticResource CaptionLabel}"
+                                               FontSize="10"
+                                               MaxLines="3"
+                                               LineBreakMode="TailTruncation"/>
+                                        
+                                        <FlexLayout Wrap="Wrap"
+                                                    BindableLayout.ItemsSource="{Binding Stats}">
+                                            <BindableLayout.ItemTemplate>
+                                                <DataTemplate x:DataType="x:String">
+                                                    <Border Padding="6,2"
+                                                            Margin="0,0,6,6"
+                                                            BackgroundColor="#1400BFFF"
+                                                            Stroke="{DynamicResource BorderColor}"
+                                                            StrokeThickness="1">
+                                                        <Border.StrokeShape>
+                                                            <RoundRectangle CornerRadius="8"/>
+                                                        </Border.StrokeShape>
+                                                        <Label Text="{Binding .}"
+                                                               FontSize="9"
+                                                               Style="{StaticResource CaptionLabel}"/>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </BindableLayout.ItemTemplate>
+                                        </FlexLayout>
+
+                                        <Grid ColumnDefinitions="*,Auto"
+                                              Margin="0,6,0,0">
+                                            <VerticalStackLayout Spacing="1">
+                                                <Label Text="{Binding PriceText}"
+                                                       Style="{StaticResource GoldLabel}"
+                                                       FontSize="14"/>
+                                                <Label Text="{Binding OriginalPriceText}"
+                                                       IsVisible="{Binding HasDiscount}"
+                                                       Style="{StaticResource CaptionLabel}"
+                                                       FontSize="10"/>
+                                            </VerticalStackLayout>
+
+                                            <HorizontalStackLayout Grid.Column="1" Spacing="8">
+                                                <Border IsVisible="{Binding HasDiscount}"
+                                                        Padding="6,2"
+                                                        BackgroundColor="#22FF3300"
+                                                        Stroke="#55FF3300"
+                                                        StrokeThickness="1">
+                                                    <Border.StrokeShape>
+                                                        <RoundRectangle CornerRadius="8"/>
+                                                    </Border.StrokeShape>
+                                                    <Label Text="{Binding DiscountPercent, StringFormat='-{0}%'}"
+                                                           FontSize="10"
+                                                           TextColor="#FF8C8C"/>
+                                                </Border>
+
+                                                <Button Text="BUY"
+                                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:MarketViewModel}}, Path=BuyItemCommand}"
+                                                        CommandParameter="{Binding .}"
+                                                        Style="{StaticResource PrimaryButton}"
+                                                        Padding="14,10"/>
+                                            </HorizontalStackLayout>
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentView>

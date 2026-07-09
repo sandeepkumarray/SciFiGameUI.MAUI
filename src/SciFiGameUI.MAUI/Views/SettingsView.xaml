@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SciFiGameUI.MAUI.Views.SettingsView"
+              x:Name="RootView"
+             xmlns:vm="clr-namespace:SciFiGameUI.MAUI.ViewModels"
+             xmlns:models="clr-namespace:SciFiGameUI.MAUI.Models"             
+             BackgroundColor="{DynamicResource BgColor}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0"
+              Padding="16,14,16,10"
+              ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="2">
+                <Label Text="SETTINGS"
+                       Style="{StaticResource SectionLabel}"
+                       FontSize="24" />
+            </VerticalStackLayout>
+        </Grid>
+        
+        <ScrollView Grid.Row="1" Padding="16,0,16,10">
+            <Grid Margin="24"
+              MaximumWidthRequest="720"
+              HorizontalOptions="Start"
+              RowSpacing="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <HorizontalStackLayout Grid.Row="0" Margin="0,0,0,24" Spacing="0">
+                    <Label Text="SETTINGS"
+                       Style="{StaticResource SectionLabel}"
+                       FontSize="22"/>
+                    <BoxView WidthRequest="40"
+                         HeightRequest="1"
+                         Color="{DynamicResource AccentBrush}"
+                         VerticalOptions="Center"
+                         Margin="16,0"/>
+                    <Label Text="SYSTEM CONFIGURATION"
+                       Style="{StaticResource CaptionLabel}"
+                       VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+
+                <!-- Accent presets -->
+                <Border Grid.Row="1"
+                    Style="{StaticResource SciFiCard}"
+                    Margin="0,0,0,16">
+                    <VerticalStackLayout Spacing="0">
+                        <Label Text="ACCENT COLOR"
+                           Style="{StaticResource SectionLabel}"
+                           FontSize="15"
+                           Margin="0,0,0,6"/>
+                        <Label Text="Select a preset accent color. Changes apply immediately across all UI elements."
+                           Style="{StaticResource MutedLabel}"
+                           FontSize="12"
+                           LineBreakMode="WordWrap"
+                           Margin="0,0,0,16"/>
+
+                        <!-- Small list: BindableLayout is fine -->
+                        <FlexLayout Wrap="Wrap"
+                                Direction="Row"
+                                AlignItems="Start"
+                                BindableLayout.ItemsSource="{Binding AccentPresets}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,0,10,10"
+                                        WidthRequest="120"
+                                        BackgroundColor="{DynamicResource BgCardBrush}"
+                                        Stroke="{DynamicResource BorderBrush}"
+                                        StrokeThickness="1"
+                                        Padding="10,8">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="{DynamicResource CornerSM}"/>
+                                        </Border.StrokeShape>
+
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer
+                                            Command="{Binding Source={x:Reference RootView}, Path=BindingContext.ApplyPresetCommand}"
+                                            CommandParameter="{Binding .}" />
+                                        </Border.GestureRecognizers>
+
+                                        <HorizontalStackLayout Spacing="0">
+                                            <Border WidthRequest="16"
+                                                HeightRequest="16"
+                                                Margin="0,0,8,0"
+                                                VerticalOptions="Center"
+                                                BackgroundColor="{Binding AccentColor}"
+                                                Stroke="{Binding AccentColor}"
+                                                StrokeThickness="1">
+                                                <Border.StrokeShape>
+                                                    <RoundRectangle CornerRadius="8"/>
+                                                </Border.StrokeShape>
+                                            </Border>
+
+                                            <Label Text="{Binding Name}"
+                                               Style="{StaticResource CaptionLabel}"
+                                               FontSize="11"
+                                               VerticalOptions="Center"
+                                               LineBreakMode="WordWrap"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentView>

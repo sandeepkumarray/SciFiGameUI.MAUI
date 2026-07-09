@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Mobile-only context overlay.
+    Placed as the LAST child inside the parent Grid of SkillsView
+    so it sits on top of everything.
+-->
+<Grid xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+      xmlns:vm="clr-namespace:SciFiGameUI.MAUI.ViewModels"
+      x:Class="SciFiGameUI.MAUI.Views.SkillContextOverlay"
+      x:DataType="vm:SkillContextMenuViewModel"
+      InputTransparent="False"
+       IsVisible="{Binding IsVisible}"
+      x:Name="OverlayRoot"
+      ZIndex="99">
+
+    <!-- Scrim -->
+    <BoxView BackgroundColor="#99000000"
+             InputTransparent="False">
+        <BoxView.GestureRecognizers>
+            <TapGestureRecognizer Command="{Binding DismissCommand}"/>
+        </BoxView.GestureRecognizers>
+    </BoxView>
+
+    <!-- Bottom sheet card -->
+    <Border x:Name="SheetCard"
+            VerticalOptions="End"
+            HorizontalOptions="Fill"
+            Margin="0"
+            Padding="0,0,0,0"
+            StrokeThickness="1"
+            Stroke="{DynamicResource BorderBrush}"
+            TranslationY="300">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="16,16,0,0"/>
+        </Border.StrokeShape>
+        <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#F2000A20" Offset="0"/>
+                <GradientStop Color="#F8000508" Offset="1"/>
+            </LinearGradientBrush>
+        </Border.Background>
+       
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Handle bar -->
+            <BoxView WidthRequest="40" HeightRequest="4"
+                     CornerRadius="2"
+                     Color="{DynamicResource BorderBrush}"
+                     HorizontalOptions="Center"
+                     Margin="0,12,0,0"/>
+
+            <!-- Skill identity header -->
+            <Grid Padding="20,14,20,12"
+                  ColumnDefinitions="Auto,*">
+                <Label Grid.Column="0"
+                       Text="{Binding TargetSkill.IconGlyph}"
+                       FontSize="32"
+                       FontFamily="{DynamicResource IconFont}"
+                       TextColor="{Binding TargetSkill.Tier,
+                                   Converter={StaticResource TierBrush}}"
+                       VerticalOptions="Center"
+                       Margin="0,0,14,0">
+                    
+                </Label>
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="2">
+                    <Label Text="{Binding TargetSkill.Name}"
+                           Style="{StaticResource CardLabel}"
+                           FontSize="14"
+                           LineBreakMode="TailTruncation"/>
+                    <HorizontalStackLayout Spacing="8">
+                        <Label Text="{Binding TargetSkill.Tier}"
+                               FontFamily="Consolas" FontSize="10"
+                               TextColor="{Binding TargetSkill.Tier,
+                                           Converter={StaticResource TierBrush}}"/>
+                        <BoxView WidthRequest="1" HeightRequest="12"
+                                 Color="{DynamicResource BorderBrush}"
+                                 VerticalOptions="Center"/>
+                        <Label Text="{Binding TargetSkill.Category}"
+                               Style="{StaticResource CaptionLabel}"
+                               FontSize="10"/>
+                        <BoxView WidthRequest="1" HeightRequest="12"
+                                 Color="{DynamicResource BorderBrush}"
+                                 VerticalOptions="Center"/>
+                        <Label Style="{StaticResource CaptionLabel}" FontSize="10">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="LV "/>
+                                    <Span Text="{Binding TargetSkill.Level}"
+                                          TextColor="{DynamicResource AccentBrush}"/>
+                                    <Span Text=" / "/>
+                                    <Span Text="{Binding TargetSkill.MaxLevel}"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Divider -->
+            <BoxView Style="{StaticResource HorizontalDivider}" Margin="0"/>
+
+            <!-- ── Menu actions ── -->
+
+            <!-- EQUIP / UNEQUIP -->
+            <Grid Padding="20,0"
+                  MinimumHeightRequest="56"
+                  ColumnDefinitions="36,*,Auto">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding EquipCommand}"/>
+                </Grid.GestureRecognizers>
+                <Label Grid.Column="0"
+                       Text="⚡"
+                       FontSize="20"
+                       VerticalOptions="Center"
+                       TextColor="{DynamicResource AccentBrush}"/>
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="2">
+                    <Label Style="{StaticResource CardLabel}"
+                           FontSize="13">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding TargetSkill.IsActive,
+                                             StringFormat='{}{0}'}"
+                                      TextColor="{DynamicResource TextBrush}"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                    <!-- Shows EQUIP or UNEQUIP dynamically -->
+                    <Label Style="{StaticResource CaptionLabel}" FontSize="10">
+                        <Label.Triggers>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding TargetSkill.IsActive}"
+                                         Value="True">
+                                <Setter Property="Text" Value="Remove from active slot"/>
+                            </DataTrigger>
+                            <DataTrigger TargetType="Label"
+                                         Binding="{Binding TargetSkill.IsActive}"
+                                         Value="False">
+                                <Setter Property="Text" Value="Add to active skill slot"/>
+                            </DataTrigger>
+                        </Label.Triggers>
+                    </Label>
+                </VerticalStackLayout>
+                <Label Grid.Column="2"
+                       Text="›" FontSize="20"
+                       TextColor="{DynamicResource TextMutedBrush}"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- Equip label trigger fix — simpler approach -->
+            <!-- We use a Label on top that switches text via triggers -->
+            <BoxView Style="{StaticResource HorizontalDivider}"
+                     Margin="20,0" HeightRequest="0.5"/>
+
+            <!-- UPGRADE -->
+            <Grid Padding="20,0"
+                  MinimumHeightRequest="56"
+                  ColumnDefinitions="36,*,Auto">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding UpgradeCommand}"/>
+                </Grid.GestureRecognizers>
+                <Label Grid.Column="0"
+                       Text="⬆"
+                       FontSize="20"
+                       VerticalOptions="Center"
+                       TextColor="{DynamicResource SuccessBrush}"/>
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="2">
+                    <Label Text="UPGRADE SKILL"
+                           Style="{StaticResource CardLabel}"
+                           FontSize="13"/>
+                    <Label Style="{StaticResource CaptionLabel}" FontSize="10">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="Cost: "/>
+                                <Span Text="{Binding TargetSkill.SkillPointCost}"
+                                      TextColor="{DynamicResource AccentBrush}"/>
+                                <Span Text=" SP"/>
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+                <Label Grid.Column="2"
+                       Text="›" FontSize="20"
+                       TextColor="{DynamicResource TextMutedBrush}"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <BoxView Style="{StaticResource HorizontalDivider}"
+                     Margin="20,0" HeightRequest="0.5"/>
+
+            <!-- SKILL INFO -->
+            <Grid Padding="20,0"
+                  MinimumHeightRequest="56"
+                  ColumnDefinitions="36,*,Auto">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding InfoCommand}"/>
+                </Grid.GestureRecognizers>
+                <Label Grid.Column="0"
+                       Text="ℹ"
+                       FontSize="20"
+                       VerticalOptions="Center"
+                       TextColor="{DynamicResource TextMutedBrush}"/>
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="2">
+                    <Label Text="SKILL INFO"
+                           Style="{StaticResource CardLabel}"
+                           FontSize="13"/>
+                    <Label Text="View full description and stats"
+                           Style="{StaticResource CaptionLabel}"
+                           FontSize="10"/>
+                </VerticalStackLayout>
+                <Label Grid.Column="2"
+                       Text="›" FontSize="20"
+                       TextColor="{DynamicResource TextMutedBrush}"
+                       VerticalOptions="Center"/>
+            </Grid>
+
+            <!-- CANCEL -->
+            <Border Margin="16,8,16,16"
+                    BackgroundColor="#1AFF3300"
+                    Stroke="#33FF3300"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="{DynamicResource CornerMD}"/>
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding DismissCommand}"/>
+                </Border.GestureRecognizers>
+                <Label Text="CANCEL"
+                       FontFamily="Consolas"
+                       FontSize="12"
+                       TextColor="{DynamicResource TextMutedBrush}"
+                       HorizontalOptions="Center"
+                       Padding="0,14"/>
+            </Border>
+
+        </VerticalStackLayout>
+    </Border>
+</Grid>

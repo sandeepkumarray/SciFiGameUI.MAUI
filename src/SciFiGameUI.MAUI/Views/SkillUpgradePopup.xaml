@@ -7,17 +7,22 @@
             xmlns:controls="clr-namespace:SciFiGameUI.MAUI.Controls"
             xmlns:behaviors="clr-namespace:SciFiGameUI.MAUI.Behaviors"
             xmlns:models="clr-namespace:SciFiGameUI.MAUI.Models"
+               HeightRequest="500"
+               MaximumHeightRequest="600"
+               WidthRequest="300"
+               MaximumWidthRequest="500"
            Background="{DynamicResource BgSurfaceColor}">
     <Border Background="{DynamicResource BgSurfaceColor}" 
             Stroke="{DynamicResource BorderColor}"
-            StrokeThickness="1">
+            StrokeThickness="0">
         <Border.Resources>
             <conv:TierToBrushConverter x:Key="TierBrush"/>
             <toolkit:InvertedBoolConverter x:Key="InvertBool"/>
         </Border.Resources>
         <!-- ── Skill detail panel ── -->
         <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="2"
-                Style="{StaticResource SciFiCard}"
+                Style="{StaticResource SciFiCard}" 
+            StrokeThickness="0"
                 VerticalOptions="Start">
             <VerticalStackLayout Spacing="0" x:Name="UpgradeSkillLayout">
 
@@ -140,7 +145,7 @@
 
                     <!-- Upgrade button -->
                     <Button Style="{StaticResource PrimaryButton}"
-                            Text="UPGRADE SKILL"
+                            Text="Upgrade" Margin="2"
                             IsEnabled="{Binding SelectedSkill.IsUnlocked}"
                             Command="{Binding Source={x:Reference UpgradeSkillLayout}, Path=BindingContext.UpgradeSkillCommand}"
                             CommandParameter="{Binding SelectedSkill}">
@@ -150,6 +155,35 @@
                                 HoverColor="#FF00BFFF"
                                 GlowColor="#FF00BFFF"
                                 AnimationDuration="150"/>
+                        </Button.Behaviors>
+                    </Button>
+
+                    <!-- EquipCommand button -->
+                    <Button Style="{StaticResource PrimaryButton}"
+                            Text="Equip" Margin="2"
+                            IsVisible="{Binding SelectedSkill.IsActive, Converter={StaticResource InvertBool}}"
+                            IsEnabled="{Binding SelectedSkill.IsUnlocked}"
+                            Command="{Binding Source={x:Reference UpgradeSkillLayout}, Path=BindingContext.EquipSkillCommand}"
+                            CommandParameter="{Binding SelectedSkill}">
+                        <Button.Behaviors>
+                            <behaviors:PrimaryButtonBehavior
+                                NormalColor="{DynamicResource AccentDarkColor}"
+                                HoverColor="#FF00BFFF"
+                                GlowColor="#FF00BFFF"
+                                AnimationDuration="150"/>
+                        </Button.Behaviors>
+                    </Button>
+
+                    <!-- UnEquipCommand button -->
+                    <Button Style="{StaticResource DangerButton}"
+                            Text="UnEquip" Margin="2"
+                            IsVisible="{Binding SelectedSkill.IsActive}"
+                            IsEnabled="{Binding SelectedSkill.IsUnlocked}"
+                            Command="{Binding Source={x:Reference UpgradeSkillLayout}, Path=BindingContext.UnEquipSkillCommand}"
+                            CommandParameter="{Binding SelectedSkill}">
+                        <Button.Behaviors>
+                            <behaviors:DangerButtonBehavior        
+                                    AnimationDuration="150"/>
                         </Button.Behaviors>
                     </Button>
 

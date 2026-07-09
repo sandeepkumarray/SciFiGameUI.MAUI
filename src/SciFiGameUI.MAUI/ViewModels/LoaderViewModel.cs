@@ -5,7 +5,7 @@ namespace SciFiGameUI.MAUI.ViewModels;
 
 public partial class LoaderViewModel(IServiceProvider services) : ViewModelBase
 {
-    [ObservableProperty] private int _progress;
+    [ObservableProperty] private int _progress = 46;
     [ObservableProperty] private string _statusText = "INITIALIZING SYSTEMS...";
 
     private static readonly string[] Messages =
@@ -22,9 +22,9 @@ public partial class LoaderViewModel(IServiceProvider services) : ViewModelBase
 
     public async Task StartLoadingAsync()
     {
-        for (int i = 0; i <= 100; i += 2)
+        for (int i = 46; i <= 100; i += 2)
         {
-            await Task.Delay(30);
+            await Task.Delay(70);
             Progress = i;
             StatusText = Messages[Math.Min(i / 14, Messages.Length - 1)];
         }

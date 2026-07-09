@@ -6,11 +6,11 @@
     xmlns:local="clr-namespace:SciFiGameUI.MAUI"
     xmlns:views="clr-namespace:SciFiGameUI.MAUI.Views"
     FlyoutBehavior="Disabled" 
- BackgroundColor="{DynamicResource BgDeepColor}"
+    BackgroundColor="{DynamicResource BgDeepColor}"
     Title="SciFiGameUI.MAUI">
-
 
     <!--<ShellContent ContentTemplate="{DataTemplate views:DashboardPage}" Route="dashboard" />-->
     <ShellContent ContentTemplate="{DataTemplate local:MainPage}" Route="mainpage" />
     <ShellContent ContentTemplate="{DataTemplate views:LoaderPage}" Route="loaderpage" />
+    <ShellContent ContentTemplate="{DataTemplate views:LoginPage}" Route="loginpage" />
 </Shell>

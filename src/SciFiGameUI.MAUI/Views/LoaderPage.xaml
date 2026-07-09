@@ -43,7 +43,7 @@
                     </Label.Shadow>
                 </Label>
 
-                <Label Text="TACTICAL INTERFACE v2.1"
+                <Label Text="TACTICAL INTERFACE"
                    FontSize="10"
                    FontFamily="Consolas"
                    TextColor="{DynamicResource TextMutedColor}"

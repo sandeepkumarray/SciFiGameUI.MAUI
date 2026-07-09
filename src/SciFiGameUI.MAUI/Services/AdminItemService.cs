@@ -22,7 +22,7 @@ public sealed class AdminItemService : IAdminItemService
         Name = "New Item",
         Description = "Describe the item.",
         Type = ItemType.Weapon,
-        Slot = EquipmentSlot.Weapon,
+        Slot = EquipmentSlotType.Weapon,
         Rarity = ItemRarity.Common,
         BaseBuyPrice = 100,
         BaseSellPrice = 60,

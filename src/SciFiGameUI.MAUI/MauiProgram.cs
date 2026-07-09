@@ -1,10 +1,13 @@
 ﻿using CommunityToolkit.Maui;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 using SciFiGameUI.MAUI.Models;
 using SciFiGameUI.MAUI.Repositories;
 using SciFiGameUI.MAUI.Services;
 using SciFiGameUI.MAUI.ViewModels;
 using SciFiGameUI.MAUI.Views;
+using SciFiGameUI.MAUI.Views.PopUps;
+using System.Reflection;
 
 namespace SciFiGameUI.MAUI;
 
@@ -29,6 +32,17 @@ public static class MauiProgram
 #if DEBUG
 		builder.Logging.AddDebug();
 #endif
+        var a = Assembly.GetExecutingAssembly();
+        using var stream = a.GetManifestResourceStream("appsettings.json");
+
+        if (stream != null)
+        {
+            var config = new ConfigurationBuilder()
+                .AddJsonStream(stream)
+                .Build();
+
+            builder.Configuration.AddConfiguration(config);
+        }
 
         // ── Paths ─────────────────────────────────────────────────────────────
         var appData = Path.Combine(
@@ -56,6 +70,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<AppShell>();
 
         // ViewModels
+        builder.Services.AddTransient<SplashPageViewModel>();
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<LoaderViewModel>();
         builder.Services.AddSingleton<MainViewModel>();
@@ -66,20 +81,26 @@ public static class MauiProgram
         builder.Services.AddTransient<SettingsViewModel>();
         builder.Services.AddTransient<ItemDetailsViewModel>();
         builder.Services.AddTransient<PlayerModificationViewModel>();
-        builder.Services.AddSingleton<AdminViewModel>();
+        builder.Services.AddSingleton<MarketViewModel>();
 
         //builder.Services.AddTransientPopup<SkillsView>();
         builder.Services.AddTransientPopup<SkillUpgradePopup>();
         //builder.Services.AddTransientPopup<InventoryView>();
         builder.Services.AddTransientPopup<PopupContentView>();
+        builder.Services.AddTransientPopup<ProfilePopup>();
+        //builder.Services.AddTransientPopup<MarketPage>();
 
         // Windows
+        builder.Services.AddTransient<SplashPage>();
         builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<LoaderPage>();
         builder.Services.AddTransient<DashboardPage>();
-        builder.Services.AddTransient<MarketView>();
+        builder.Services.AddTransient<SettingsView>();
         builder.Services.AddTransient<SkillsView>();
         builder.Services.AddTransient<InventoryView>();
+        builder.Services.AddTransient<MarketPage>();
+        builder.Services.AddTransient<MapPageView>();
+        builder.Services.AddTransient<CharacterPage>();
 
         return builder.Build();
 	}

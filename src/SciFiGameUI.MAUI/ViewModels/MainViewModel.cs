@@ -32,9 +32,8 @@ public partial class MainViewModel : ViewModelBase
         ContentView popupContent = popupName switch
         {
             "SkillsView" => services.GetRequiredService<SkillsView>(),
-            "MarketView" => services.GetRequiredService<MarketView>(),
             "InventoryView" => services.GetRequiredService<InventoryView>(),
-            _ => throw new NotImplementedException(),
+            _ => new ContentView() { Content = new Label() { Text = "Coming Soon!!", HeightRequest=300, TextColor = Colors.Red, Margin = 5} },
         };
 
         var popupView = services.GetRequiredService<PopupContentView>();
